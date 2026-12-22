@@ -9,8 +9,7 @@ use Illuminate\Support\Str;
 class DocumentConverterService
 {
     /**
-     * Common static paths where LibreOffice is typically installed on Windows.
-     * Dynamic glob scanning is also performed in getLibreOfficeBinary().
+     * Common paths where LibreOffice is typically installed on Windows.
      *
      * @var array<int, string>
      */
@@ -19,18 +18,10 @@ class DocumentConverterService
         'C:\Program Files\LibreOffice\program\soffice.com',
         'C:\Program Files (x86)\LibreOffice\program\soffice.exe',
         'C:\Program Files (x86)\LibreOffice\program\soffice.com',
-        // Version-specific folder names used by winget / MSI installs
         'C:\Program Files\LibreOffice 24\program\soffice.exe',
         'C:\Program Files\LibreOffice 24\program\soffice.com',
         'C:\Program Files\LibreOffice 7\program\soffice.exe',
         'C:\Program Files\LibreOffice 7\program\soffice.com',
-        'C:\Program Files\LibreOffice 25\program\soffice.exe',
-        'C:\Program Files\LibreOffice 25\program\soffice.com',
-        'C:\Program Files\LibreOffice 6\program\soffice.exe',
-        'C:\Program Files\LibreOffice 6\program\soffice.com',
-        // Alternate Program Files (x86) versioned paths
-        'C:\Program Files (x86)\LibreOffice 24\program\soffice.exe',
-        'C:\Program Files (x86)\LibreOffice 7\program\soffice.exe',
     ];
 
     protected ?string $resolvedBinaryPath = null;
@@ -46,50 +37,19 @@ class DocumentConverterService
             return $this->resolvedBinaryPath;
         }
 
-        // 1. Check LIBREOFFICE_BINARY env override first
         $customBinary = env('LIBREOFFICE_BINARY');
         if ($customBinary && file_exists($customBinary) && is_file($customBinary)) {
             return $this->resolvedBinaryPath = $customBinary;
         }
 
         if (PHP_OS_FAMILY === 'Windows') {
-            // 2. Check static well-known paths
             foreach ($this->windowsSearchPaths as $path) {
                 if (file_exists($path) && is_file($path)) {
                     return $this->resolvedBinaryPath = $path;
                 }
             }
-
-            // 3. Dynamic glob scan of both Program Files directories for any
-            //    folder starting with "LibreOffice" — covers any version number
-            $programFileDirs = [
-                'C:\Program Files',
-                'C:\Program Files (x86)',
-            ];
-            foreach ($programFileDirs as $base) {
-                if (! is_dir($base)) {
-                    continue;
-                }
-                $entries = @scandir($base);
-                if (! $entries) {
-                    continue;
-                }
-                foreach ($entries as $entry) {
-                    if (stripos($entry, 'LibreOffice') === 0) {
-                        foreach (['soffice.exe', 'soffice.com'] as $bin) {
-                            $candidate = $base . DIRECTORY_SEPARATOR . $entry
-                                . DIRECTORY_SEPARATOR . 'program'
-                                . DIRECTORY_SEPARATOR . $bin;
-                            if (file_exists($candidate) && is_file($candidate)) {
-                                return $this->resolvedBinaryPath = $candidate;
-                            }
-                        }
-                    }
-                }
-            }
         }
 
-        // 4. Fall back to PATH lookup (works on Linux/macOS and Windows if soffice is in PATH)
         $lookupCmd = PHP_OS_FAMILY === 'Windows'
             ? 'where.exe soffice.exe soffice.com soffice 2>nul'
             : 'which soffice 2>/dev/null';
@@ -323,16 +283,27 @@ class DocumentConverterService
 
     /**
      * Installation instructions shown when LibreOffice is not detected.
+     * Returns OS-appropriate instructions.
      *
      * @return array<int, string>
      */
     public function getInstallationInstructions(): array
     {
+        if (PHP_OS_FAMILY === 'Windows') {
+            return [
+                'Install via Windows Package Manager: Open PowerShell as Administrator and run: winget install TheDocumentFoundation.LibreOffice',
+                'Install via Official Webpage: Download from https://www.libreoffice.org/download/download-libreoffice/ and run the setup.',
+                'Default install path: C:\\Program Files\\LibreOffice\\program\\soffice.exe — DocuLite detects this automatically.',
+                'After installation restart Apache: Open the XAMPP Control Panel and click Stop then Start next to Apache.',
+            ];
+        }
+
+        // Linux / Docker
         return [
-            'Install via Windows Package Manager: Open PowerShell as Administrator and run: winget install TheDocumentFoundation.LibreOffice',
-            'Install via Official Webpage: Download from https://www.libreoffice.org/download/download-libreoffice/ and run the setup.',
-            'Default install path: C:\\Program Files\\LibreOffice\\program\\soffice.exe — DocuLite detects this automatically.',
-            'After installation restart Apache: Open the XAMPP Control Panel and click Stop then Start next to Apache.',
+            'Install via apt (Debian/Ubuntu): sudo apt-get install -y libreoffice-core libreoffice-writer',
+            'Install via Docker: add libreoffice-core and libreoffice-writer to the apt-get install step in the Dockerfile.',
+            'Standard install path on Linux: /usr/bin/soffice — DocuLite detects this automatically.',
+            'You can override the path by setting LIBREOFFICE_BINARY=/path/to/soffice in your environment variables.',
         ];
     }
 

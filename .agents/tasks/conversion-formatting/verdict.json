@@ -1,0 +1,9 @@
+{
+  "verdict": "APPROVED",
+  "findings": [
+    "Non-blocking: no PDF->Word intentional-blank-page test. The holder-paragraph path for pages with no regions is untested; add a fixture with a blank middle page and assert that the round-trip page count matches and the page stays blank.",
+    "Non-blocking: the hyphen join in para_runs drops a real space when a line ends in letter+'-' before a separate word (\"pre-\" + \"and\" -> \"pre-and\"). Restrict the join or document the trade-off.",
+    "Non-blocking: no clean full-suite run after the host-suspend throttle failure (417/418). The Feature-only re-run stopped before its summary; a complete re-run would close the gap."
+  ],
+  "reviewDoc": "c:/xampp/htdocs/word-pdf-tool/.agents/tasks/conversion-formatting/review.md"
+}

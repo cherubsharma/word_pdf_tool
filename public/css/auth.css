@@ -1,0 +1,291 @@
+/* ==========================================================================
+   Authentication pages — scoped styles
+   Reuses the converter design tokens (brand #3478f6, text #17233d, card
+   shadows/radii from app.css). Does not affect the converter UI.
+   ========================================================================== */
+
+.auth-body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(180deg, #f7faff 0%, #ffffff 60%);
+}
+
+.header-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 16px;
+    border: 1px solid #e4edff;
+    border-radius: 100px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #3478f6;
+    background: #f4f8ff;
+    transition: background .18s ease, transform .18s ease;
+}
+
+.header-link:hover {
+    background: #e8f1ff;
+    transform: translateY(-1px);
+}
+
+.auth-main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px 64px;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 440px;
+    padding: 34px 32px 30px;
+    border: 1px solid #e8edf5;
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 14px 45px rgba(39, 68, 119, .09), 0 2px 8px rgba(39, 68, 119, .03);
+}
+
+.auth-card-head {
+    margin-bottom: 22px;
+    text-align: center;
+}
+
+.auth-title {
+    margin: 0 0 6px;
+    font-size: 25px;
+    font-weight: 750;
+    letter-spacing: -.6px;
+    color: #17233d;
+}
+
+.auth-subtitle {
+    margin: 0;
+    font-size: 14px;
+    color: #65708a;
+}
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.auth-field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.auth-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #17233d;
+}
+
+.auth-input {
+    width: 100%;
+    height: 46px;
+    padding: 0 14px;
+    border: 1.5px solid #dfe6f1;
+    border-radius: 10px;
+    font-size: 15px;
+    color: #17233d;
+    background: #fbfdff;
+    transition: border-color .18s ease, box-shadow .18s ease;
+}
+
+.auth-input:focus {
+    outline: none;
+    border-color: #3478f6;
+    box-shadow: 0 0 0 3px rgba(52, 120, 246, .15);
+    background: #fff;
+}
+
+.auth-input.input-error,
+.auth-input.error {
+    border-color: #e05a5a;
+    box-shadow: 0 0 0 3px rgba(224, 90, 90, .12);
+}
+
+/* Inline validation messages (server + jQuery Validation share this class) */
+.auth-error,
+label.error {
+    margin: 0;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: #d64545;
+}
+
+.auth-row-between {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.auth-checkbox {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: #45506a;
+    cursor: pointer;
+}
+
+.auth-checkbox input {
+    width: 16px;
+    height: 16px;
+    accent-color: #3478f6;
+    cursor: pointer;
+}
+
+.auth-link {
+    font-size: 14px;
+    font-weight: 600;
+    color: #3478f6;
+}
+
+.auth-link:hover {
+    text-decoration: underline;
+}
+
+.auth-submit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    width: 100%;
+    height: 48px;
+    margin-top: 4px;
+    border: 0;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 650;
+    color: #fff;
+    background: #3478f6;
+    cursor: pointer;
+    transition: background .18s ease, transform .18s ease, box-shadow .18s ease;
+    box-shadow: 0 6px 16px rgba(52, 120, 246, .22);
+}
+
+.auth-submit:hover {
+    background: #2c6ae0;
+    transform: translateY(-1px);
+}
+
+.auth-submit:disabled {
+    opacity: .7;
+    cursor: progress;
+    transform: none;
+}
+
+.auth-submit:focus-visible {
+    outline: 2px solid #17233d;
+    outline-offset: 2px;
+}
+
+.auth-foot {
+    margin: 20px 0 0;
+    text-align: center;
+    font-size: 14px;
+    color: #65708a;
+}
+
+.auth-alert {
+    margin-bottom: 18px;
+    padding: 11px 14px;
+    border-radius: 10px;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.auth-alert--success {
+    color: #1c7a4a;
+    background: #e8f8ef;
+    border: 1px solid #c7ecd6;
+}
+
+.auth-alert--error {
+    color: #b23b3b;
+    background: #fdeced;
+    border: 1px solid #f6d2d2;
+}
+
+.auth-alert ul {
+    margin: 6px 0 0;
+    padding-left: 18px;
+}
+
+/* Minimal authenticated landing (temporary, pre-dashboard) */
+.auth-landing {
+    text-align: center;
+}
+
+.auth-landing .auth-badge {
+    display: inline-block;
+    margin: 4px 0 18px;
+    padding: 5px 14px;
+    border-radius: 100px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .3px;
+    text-transform: uppercase;
+    color: #3478f6;
+    background: #eef4ff;
+}
+
+@media (max-width: 480px) {
+    .auth-card {
+        padding: 26px 20px 24px;
+        border-radius: 14px;
+    }
+    .auth-title {
+        font-size: 22px;
+    }
+}
+
+/* Password visibility toggle (login page) */
+.password-field {
+    position: relative;
+}
+
+.password-field .auth-input {
+    padding-right: 46px;
+}
+
+.password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 5px;
+    transform: translateY(-50%);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: #8a94a8;
+    cursor: pointer;
+    transition: color .18s ease;
+}
+
+.password-toggle:hover,
+.password-toggle:focus-visible {
+    color: #3478f6;
+}
+
+.password-toggle:focus-visible {
+    outline: 2px solid #3478f6;
+    outline-offset: 1px;
+}
+
+.password-toggle .pw-icon[hidden] {
+    display: none;
+}

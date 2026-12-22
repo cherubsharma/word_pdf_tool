@@ -1064,3 +1064,596 @@ a:focus-visible {
     margin-bottom: 4px;
 }
 
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   TOOL TABS  — switches between Word→PDF and PDF→Word panels
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.tool-tabs {
+    display: inline-flex;
+    gap: 6px;
+    margin: 0 auto 18px;
+    padding: 5px;
+    border: 1px solid #e3eaf5;
+    border-radius: 12px;
+    background: #f4f7fd;
+}
+
+.tool-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 18px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: #65708a;
+    cursor: pointer;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 650;
+    transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+    white-space: nowrap;
+}
+
+.tool-tab svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+}
+
+.tool-tab:hover {
+    color: #25324d;
+    background: #eaf0fb;
+}
+
+.tool-tab--active {
+    background: #fff;
+    color: #17233d;
+    box-shadow: 0 1px 4px rgba(39, 68, 119, .10), 0 0 0 1px #dce8f8;
+}
+
+/* QR tab locked for guests (login required) */
+.tool-tab--locked {
+    opacity: 0.75;
+    cursor: pointer;
+}
+
+.tool-tab .tab-lock {
+    width: 13px;
+    height: 13px;
+    margin-left: 2px;
+}
+
+.qr-login-required {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    padding: 40px 20px;
+    text-align: center;
+    color: #25324d;
+    font-weight: 600;
+}
+
+.qr-login-required .convert-button {
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* tool panels — only the active one is shown */
+.tool-panel {
+    width: 100%;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   PDF→WORD ACCENT COLOUR  (#e05a5a / warm red, matching the PDF doc card)
+   Override only the elements that need the alternative brand colour.
+   All structural/layout CSS is inherited from the existing classes.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* Upload icon arrow colour is set inline in the SVG (stroke="#e05a5a"),
+   so no CSS override is needed there.                                        */
+
+/* "Select PDF file" button */
+.ptw-choose-button {
+    background: #e05a5a;
+    box-shadow: 0 4px 10px rgba(224, 90, 90, .22);
+}
+
+.ptw-choose-button:hover {
+    background: #c94d4d;
+}
+
+/* Drop-zone focus / drag state for the PDF panel */
+.ptw-drop-zone:focus-visible,
+.ptw-drop-zone.is-dragging {
+    border-color: #e05a5a;
+    background: #fff8f8;
+}
+
+/* File preview icon background */
+.ptw-file-preview-icon {
+    background: #fff0f0;
+    color: #e05a5a;
+}
+
+/* "Convert to Word" button */
+.ptw-convert-button {
+    background: #e05a5a;
+    box-shadow: 0 4px 12px rgba(224, 90, 90, .25);
+}
+
+.ptw-convert-button:hover {
+    background: #c94d4d;
+}
+
+/* Download button */
+.ptw-download-button {
+    background: #e05a5a;
+    box-shadow: 0 4px 12px rgba(224, 90, 90, .25);
+}
+
+.ptw-download-button:hover {
+    background: #c94d4d;
+}
+
+/* Spinner — use the red accent ring */
+.ptw-spinner-ring {
+    border-color: #fde0e0;
+    border-top-color: #e05a5a;
+}
+
+/* "Try Again" button inherits .choose-button blue — keep it for consistency
+   (already declared in base), so no override needed for ptw-try-again-button */
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   RESPONSIVE ADJUSTMENTS for the tab switcher
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+@media (max-width: 440px) {
+    .tool-tabs {
+        width: 100%;
+        justify-content: stretch;
+    }
+
+    .tool-tab {
+        flex: 1;
+        justify-content: center;
+        padding: 9px 10px;
+        font-size: 12px;
+    }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   IMAGE → PDF  accent colour: #3aaa70 (green)
+   All rules use itp-* selectors so they never bleed into existing panels.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* Drop zone drag highlight */
+.itp-drop-zone:focus-visible,
+.itp-drop-zone.is-dragging {
+    border-color: #3aaa70;
+    background: #f2fbf6;
+}
+
+/* "Choose Images" button */
+.itp-choose-button {
+    background: #3aaa70;
+    box-shadow: 0 4px 10px rgba(58, 170, 112, .22);
+}
+.itp-choose-button:hover {
+    background: #2e9260;
+}
+
+/* "Add more images" button — same style as choose */
+.itp-add-more-button {
+    background: #3aaa70;
+    box-shadow: 0 4px 10px rgba(58, 170, 112, .22);
+    min-height: 38px;
+    font-size: 13px;
+}
+.itp-add-more-button:hover {
+    background: #2e9260;
+}
+
+/* "Convert to PDF" button */
+.itp-convert-button {
+    background: #3aaa70;
+    box-shadow: 0 4px 12px rgba(58, 170, 112, .25);
+}
+.itp-convert-button:hover {
+    background: #2e9260;
+}
+
+/* Download button */
+.itp-download-button {
+    background: #3aaa70;
+    box-shadow: 0 4px 12px rgba(58, 170, 112, .25);
+}
+.itp-download-button:hover {
+    background: #2e9260;
+}
+
+/* Spinner ring */
+.itp-spinner-ring {
+    border-color: #c8eedd;
+    border-top-color: #3aaa70;
+}
+
+/* ── Options row (page size selector) ──────────────────────────────────── */
+.itp-options-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding: 10px 14px;
+    background: #f7fbf9;
+    border: 1px solid #d4ede2;
+    border-radius: 9px;
+}
+
+.itp-option-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #3a5048;
+    white-space: nowrap;
+}
+
+.itp-page-size-select {
+    flex: 1;
+    max-width: 180px;
+    padding: 6px 10px;
+    border: 1px solid #c0ddd0;
+    border-radius: 7px;
+    background: #fff;
+    color: #17233d;
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    outline: none;
+    transition: border-color .15s ease;
+}
+.itp-page-size-select:focus {
+    border-color: #3aaa70;
+}
+
+/* ── Thumbnail grid ─────────────────────────────────────────────────────── */
+.itp-thumbnail-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
+    gap: 10px;
+    margin-bottom: 12px;
+    max-height: 320px;
+    overflow-y: auto;
+    padding: 2px;
+}
+
+/* Individual thumbnail card */
+.itp-thumb {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 6px 6px 7px;
+    border: 1px solid #e0ede7;
+    border-radius: 9px;
+    background: #f9fcfb;
+    animation: fadeIn .2s ease-out;
+    overflow: hidden;
+}
+
+.itp-thumb img {
+    width: 100%;
+    height: 70px;
+    object-fit: cover;
+    border-radius: 6px;
+    display: block;
+    background: #e8f0ec;
+}
+
+.itp-thumb-name {
+    margin-top: 5px;
+    font-size: 10px;
+    color: #5a7068;
+    text-align: center;
+    width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Remove button (×) overlaid top-right of thumbnail */
+.itp-thumb-remove {
+    position: absolute;
+    top: 3px;
+    right: 3px;
+    display: grid;
+    width: 18px;
+    height: 18px;
+    place-items: center;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(220, 50, 50, .85);
+    color: #fff;
+    font-size: 11px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0;
+    transition: background .15s ease;
+}
+.itp-thumb-remove:hover {
+    background: #c0392b;
+}
+
+/* Image count label */
+.itp-count-label {
+    margin: 0 0 12px;
+    color: #6b8078;
+    font-size: 12px;
+    text-align: center;
+}
+
+/* ── Responsive ─────────────────────────────────────────────────────────── */
+@media (max-width: 440px) {
+    .itp-thumbnail-grid {
+        grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+        gap: 8px;
+    }
+    .itp-thumb img {
+        height: 56px;
+    }
+    .itp-options-row {
+        flex-wrap: wrap;
+    }
+    .itp-page-size-select {
+        max-width: 100%;
+    }
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   PANEL 4 — QR CODE GENERATOR
+   Reuses .upload-card, .convert-button, .download-button, .privacy-note.
+   Only the QR-specific layout lives here, matching the existing tokens.
+   ══════════════════════════════════════════════════════════════════════ */
+.qr-generator {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    padding: 18px 13px 4px;
+}
+
+.qr-controls {
+    display: flex;
+    flex-direction: column;
+}
+
+.qr-label {
+    display: block;
+    margin-bottom: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #17233d;
+}
+
+.qr-textarea {
+    width: 100%;
+    min-height: 104px;
+    padding: 12px 13px;
+    border: 1.5px solid #c9d9f7;
+    border-radius: 10px;
+    background: #fbfdff;
+    font: inherit;
+    font-size: 14px;
+    color: #17233d;
+    resize: vertical;
+    transition: border-color .18s ease, box-shadow .18s ease;
+}
+
+.qr-textarea:focus {
+    outline: none;
+    border-color: #3478f6;
+    box-shadow: 0 0 0 3px rgba(52, 120, 246, .15);
+}
+
+.qr-color-row {
+    display: flex;
+    gap: 14px;
+    margin-top: 16px;
+}
+
+.qr-color-field {
+    flex: 1;
+}
+
+.qr-color-input {
+    width: 100%;
+    height: 42px;
+    padding: 4px;
+    border: 1px solid #e5ebf5;
+    border-radius: 9px;
+    background: #fff;
+    cursor: pointer;
+}
+
+.qr-generate-button {
+    margin-top: 18px;
+    width: 100%;
+}
+
+.qr-preview-side {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+}
+
+.qr-preview {
+    width: 100%;
+    min-height: 232px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    border: 1.5px dashed #c9d9f7;
+    border-radius: 12px;
+    background: #fbfdff;
+    text-align: center;
+}
+
+.qr-code-box {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.qr-code-box img,
+.qr-code-box canvas {
+    display: block;
+    border-radius: 6px;
+}
+
+.qr-placeholder {
+    margin: 0;
+    font-size: 13px;
+    color: #65708a;
+}
+
+.qr-download-button {
+    width: 100%;
+}
+
+@media (max-width: 640px) {
+    .qr-generator {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+}
+
+/* ── Header auth link (Login / My Account) ──────────────────────────────────
+   Sits inside .main-nav so it stays visible on mobile (unlike .header-link,
+   which is hidden at narrow widths). Styled as a compact pill button using the
+   existing brand token. Does not affect the converter tabs. */
+.nav-auth-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    border: 1px solid #d7e4fb;
+    border-radius: 100px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #3478f6;
+    background: #f4f8ff;
+    transition: background .18s ease, color .18s ease, transform .18s ease;
+}
+
+.nav-auth-link:hover {
+    background: #e8f1ff;
+    color: #2c6ae0;
+    transform: translateY(-1px);
+}
+
+@media (max-width: 560px) {
+    .nav-auth-link {
+        padding: 7px 12px;
+        font-size: 13px;
+    }
+}
+
+/* Header account menu (.acct-*) ------------------------------------------- */
+.acct-menu {
+    position: relative;
+}
+
+.acct-trigger {
+    cursor: pointer;
+    font-family: inherit;
+    max-width: 200px;
+}
+
+.acct-name {
+    min-width: 0;
+    max-width: 160px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.acct-chevron {
+    flex: none;
+    transition: transform .18s ease;
+}
+
+.acct-trigger[aria-expanded="true"] .acct-chevron {
+    transform: rotate(180deg);
+}
+
+.acct-trigger:focus-visible,
+.acct-item:focus-visible {
+    outline: 2px solid #3478f6;
+    outline-offset: 2px;
+}
+
+.acct-dropdown {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    z-index: 50;
+    min-width: 180px;
+    max-width: calc(100vw - 32px);
+    padding: 6px;
+    border: 1px solid #edf0f5;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 10px 30px rgba(23, 35, 61, .12);
+}
+
+.acct-dropdown[hidden] {
+    display: none;
+}
+
+.acct-dropdown form {
+    margin: 0;
+}
+
+.acct-item {
+    display: block;
+    width: 100%;
+    padding: 9px 12px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: #17233d;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 550;
+    text-align: left;
+    cursor: pointer;
+}
+
+.main-nav .acct-item:hover,
+.acct-item:hover {
+    background: #f4f8ff;
+    color: #3478f6;
+}
+
+@media (max-width: 560px) {
+    .acct-name {
+        max-width: 120px;
+    }
+
+    .acct-trigger {
+        max-width: 160px;
+    }
+}
+
+.swal2-popup.dl-swal {
+    max-width: 380px;
+    border-radius: 13px;
+    font-family: inherit;
+}

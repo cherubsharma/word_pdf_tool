@@ -1,0 +1,64 @@
+ M .env.example
+ M app/Http/Controllers/DocumentConversionController.php
+ M app/Models/User.php
+ M app/Providers/AppServiceProvider.php
+ M app/Services/DocumentConverterService.php
+ M bootstrap/app.php
+ M composer.json
+ M composer.lock
+ M public/css/app.css
+ M public/js/app.js
+ M resources/views/welcome.blade.php
+ M routes/web.php
+ M tests/Feature/ExampleTest.php
+?? .agents/
+?? .dockerignore
+?? Dockerfile
+?? app/Http/Controllers/Auth/
+?? app/Http/Controllers/ImageToPdfController.php
+?? app/Http/Controllers/Owner/
+?? app/Http/Controllers/OwnerDashboardController.php
+?? app/Http/Controllers/PdfToWordController.php
+?? app/Http/Controllers/QrTrackingController.php
+?? app/Http/Controllers/UserConversionHistoryController.php
+?? app/Http/Controllers/UserDashboardController.php
+?? app/Http/Controllers/UserProfileController.php
+?? app/Http/Middleware/
+?? app/Http/Requests/
+?? app/Models/ApplicationSetting.php
+?? app/Models/ConversionHistory.php
+?? app/Services/AnalyticsService.php
+?? app/Services/ConversionHistoryService.php
+?? app/Services/ImageToPdfService.php
+?? app/Services/PdfToWordConverterService.php
+?? app/Services/SettingsService.php
+?? app/Services/UserDashboardService.php
+?? config/permission.php
+?? database/migrations/2025_01_01_000001_add_is_active_to_users_table.php
+?? database/migrations/2025_01_01_000002_create_conversion_histories_table.php
+?? database/migrations/2025_01_01_000003_create_application_settings_table.php
+?? database/migrations/2026_10_27_160528_create_permission_tables.php
+?? database/seeders/OwnerSeeder.php
+?? database/seeders/RolePermissionSeeder.php
+?? docker/
+?? public/css/auth.css
+?? public/css/dashboard.css
+?? public/js/auth.js
+?? public/js/password-toggle.js
+?? render.yaml
+?? resources/views/auth/
+?? resources/views/components/
+?? resources/views/dashboard/
+?? resources/views/layouts/
+?? scripts/
+?? tests/Feature/Auth/
+?? tests/Feature/ConversionHistoryPageTest.php
+?? tests/Feature/ConversionHistoryTrackingTest.php
+?? tests/Feature/EmailNormalizationTest.php
+?? tests/Feature/LogoutConfirmationTest.php
+?? tests/Feature/Owner/
+?? tests/Feature/PasswordToggleCoverageTest.php
+?? tests/Feature/QrTrackingTest.php
+?? tests/Feature/UserDashboardTest.php
+?? tests/Feature/UserProfileTest.php
+?? tests/manual/

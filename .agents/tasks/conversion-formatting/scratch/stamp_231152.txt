@@ -1,0 +1,202 @@
+﻿now 2026-11-18T23:11:52.3034564+05:30
+
+Name                     Length LastWriteTime         
+----                     ------ -------------         
+stamp_231152.txt             42 11/18/2026 11:11:52 PM
+full.ps1                    919 11/18/2026 11:11:42 PM
+new-tests.txt              1600 11/18/2026 11:11:00 PM
+iter1.log                   140 11/18/2026 11:10:43 PM
+zipper_check.log            229 11/18/2026 11:10:10 PM
+zipper_no_text_flow.docx   2793 11/18/2026 11:10:10 PM
+zipper_real.docx           2785 11/18/2026 11:10:09 PM
+zipper.pdf                  804 11/18/2026 11:10:09 PM
+pdf_to_docx_noflow.py     64783 11/18/2026 11:10:09 PM
+stamp.ps1                   815 11/18/2026 11:07:01 PM
+iter1.ps1                   795 11/18/2026 11:03:46 PM
+procs.ps1                   589 11/18/2026 11:01:47 PM
+zipper_check.ps1            451 11/18/2026 11:00:35 PM
+zipper_check.py            2483 11/18/2026 11:00:01 PM
+run_tests.ps1               887 11/18/2026 10:59:07 PM
+
+
+
+
+Name         Length LastWriteTime         
+----         ------ -------------         
+run.log        3511 11/18/2026 11:10:43 PM
+run_copy.log    880 11/18/2026 10:17:21 PM
+
+
+
+
+
+ProcessId    : 13780
+Name         : powershell.exe
+CreationDate : 11/17/2026 9:30:54 PM
+CommandLine  : C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -noexit -command "try { . \"c:\Users\DELL\AppData\Local\Programs\Kiro\resources\app\out\vs\workbench\contrib\terminal\common\scripts\shellIntegration.ps1\" } catch {}"
+
+ProcessId    : 14456
+Name         : php.exe
+CreationDate : 11/17/2026 9:34:30 PM
+CommandLine  : "C:\xampp\php\php.exe" artisan serve
+
+ProcessId    : 8072
+Name         : php.exe
+CreationDate : 11/17/2026 9:34:48 PM
+CommandLine  : C:\xampp\php\php.exe  -S 127.0.0.1:8000 C:\xampp\htdocs\word-pdf-tool\vendor\laravel\framework\src\Illuminate\Foundation\Console/../resources/server.php
+
+ProcessId    : 16628
+Name         : powershell.exe
+CreationDate : 11/17/2026 10:32:39 PM
+CommandLine  : C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -noexit -command "try { . \"c:\Users\DELL\AppData\Local\Programs\Kiro\resources\app\out\vs\workbench\contrib\terminal\common\scripts\shellIntegration.ps1\" } catch {}"
+
+ProcessId    : 2616
+Name         : powershell.exe
+CreationDate : 11/17/2026 10:44:32 PM
+CommandLine  : C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -noexit -command "try { . \"c:\Users\DELL\AppData\Local\Programs\Kiro\resources\app\out\vs\workbench\contrib\terminal\common\scripts\shellIntegration.ps1\" } catch {}"
+
+ProcessId    : 22836
+Name         : powershell.exe
+CreationDate : 11/17/2026 10:47:14 PM
+CommandLine  : C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -noexit -command "try { . \"c:\Users\DELL\AppData\Local\Programs\Kiro\resources\app\out\vs\workbench\contrib\terminal\common\scripts\shellIntegration.ps1\" } catch {}"
+
+ProcessId    : 21496
+Name         : powershell.exe
+CreationDate : 11/17/2026 10:49:37 PM
+CommandLine  : C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -noexit -command "try { . \"c:\Users\DELL\AppData\Local\Programs\Kiro\resources\app\out\vs\workbench\contrib\terminal\common\scripts\shellIntegration.ps1\" } catch {}"
+
+ProcessId    : 8460
+Name         : powershell.exe
+CreationDate : 11/17/2026 10:51:48 PM
+CommandLine  : C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -noexit -command "try { . \"c:\Users\DELL\AppData\Local\Programs\Kiro\resources\app\out\vs\workbench\contrib\terminal\common\scripts\shellIntegration.ps1\" } catch {}"
+
+ProcessId    : 16064
+Name         : powershell.exe
+CreationDate : 11/17/2026 10:53:06 PM
+CommandLine  : C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -noexit -command "try { . \"c:\Users\DELL\AppData\Local\Programs\Kiro\resources\app\out\vs\workbench\contrib\terminal\common\scripts\shellIntegration.ps1\" } catch {}"
+
+ProcessId    : 22048
+Name         : powershell.exe
+CreationDate : 11/17/2026 10:54:17 PM
+CommandLine  : C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -noexit -command "try { . \"c:\Users\DELL\AppData\Local\Programs\Kiro\resources\app\out\vs\workbench\contrib\terminal\common\scripts\shellIntegration.ps1\" } catch {}"
+
+ProcessId    : 2336
+Name         : powershell.exe
+CreationDate : 11/17/2026 10:54:37 PM
+CommandLine  : C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -noexit -command "try { . \"c:\Users\DELL\AppData\Local\Programs\Kiro\resources\app\out\vs\workbench\contrib\terminal\common\scripts\shellIntegration.ps1\" } catch {}"
+
+ProcessId    : 2000
+Name         : powershell.exe
+CreationDate : 11/17/2026 10:55:53 PM
+CommandLine  : C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -noexit -command "try { . \"c:\Users\DELL\AppData\Local\Programs\Kiro\resources\app\out\vs\workbench\contrib\terminal\common\scripts\shellIntegration.ps1\" } catch {}"
+
+ProcessId    : 18676
+Name         : powershell.exe
+CreationDate : 11/17/2026 10:58:53 PM
+CommandLine  : C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -noexit -command "try { . \"c:\Users\DELL\AppData\Local\Programs\Kiro\resources\app\out\vs\workbench\contrib\terminal\common\scripts\shellIntegration.ps1\" } catch {}"
+
+ProcessId    : 1456
+Name         : powershell.exe
+CreationDate : 11/17/2026 11:14:44 PM
+CommandLine  : C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -noexit -command "try { . \"c:\Users\DELL\AppData\Local\Programs\Kiro\resources\app\out\vs\workbench\contrib\terminal\common\scripts\shellIntegration.ps1\" } catch {}"
+
+ProcessId    : 5512
+Name         : powershell.exe
+CreationDate : 11/18/2026 10:17:27 PM
+CommandLine  : C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -noexit -command "try { . \"c:\Users\DELL\AppData\Local\Programs\Kiro\resources\app\out\vs\workbench\contrib\terminal\common\scripts\shellIntegration.ps1\" } catch {}"
+
+ProcessId    : 15408
+Name         : powershell.exe
+CreationDate : 11/18/2026 10:28:50 PM
+CommandLine  : C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -noexit -command "try { . \"c:\Users\DELL\AppData\Local\Programs\Kiro\resources\app\out\vs\workbench\contrib\terminal\common\scripts\shellIntegration.ps1\" } catch {}"
+
+ProcessId    : 10384
+Name         : powershell.exe
+CreationDate : 11/18/2026 10:28:50 PM
+CommandLine  : C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -noexit -command "try { . \"c:\Users\DELL\AppData\Local\Programs\Kiro\resources\app\out\vs\workbench\contrib\terminal\common\scripts\shellIntegration.ps1\" } catch {}"
+
+ProcessId    : 8252
+Name         : powershell.exe
+CreationDate : 11/18/2026 10:32:16 PM
+CommandLine  : C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -noexit -command "try { . \"c:\Users\DELL\AppData\Local\Programs\Kiro\resources\app\out\vs\workbench\contrib\terminal\common\scripts\shellIntegration.ps1\" } catch {}"
+
+ProcessId    : 21976
+Name         : powershell.exe
+CreationDate : 11/18/2026 10:32:16 PM
+CommandLine  : C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -noexit -command "try { . \"c:\Users\DELL\AppData\Local\Programs\Kiro\resources\app\out\vs\workbench\contrib\terminal\common\scripts\shellIntegration.ps1\" } catch {}"
+
+ProcessId    : 12256
+Name         : powershell.exe
+CreationDate : 11/18/2026 10:37:54 PM
+CommandLine  : C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -noexit -command "try { . \"c:\Users\DELL\AppData\Local\Programs\Kiro\resources\app\out\vs\workbench\contrib\terminal\common\scripts\shellIntegration.ps1\" } catch {}"
+
+ProcessId    : 11700
+Name         : powershell.exe
+CreationDate : 11/18/2026 10:37:54 PM
+CommandLine  : C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -noexit -command "try { . \"c:\Users\DELL\AppData\Local\Programs\Kiro\resources\app\out\vs\workbench\contrib\terminal\common\scripts\shellIntegration.ps1\" } catch {}"
+
+ProcessId    : 21772
+Name         : powershell.exe
+CreationDate : 11/18/2026 10:41:42 PM
+CommandLine  : C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -noexit -command "try { . \"c:\Users\DELL\AppData\Local\Programs\Kiro\resources\app\out\vs\workbench\contrib\terminal\common\scripts\shellIntegration.ps1\" } catch {}"
+
+ProcessId    : 584
+Name         : powershell.exe
+CreationDate : 11/18/2026 10:41:42 PM
+CommandLine  : C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -noexit -command "try { . \"c:\Users\DELL\AppData\Local\Programs\Kiro\resources\app\out\vs\workbench\contrib\terminal\common\scripts\shellIntegration.ps1\" } catch {}"
+
+ProcessId    : 13744
+Name         : powershell.exe
+CreationDate : 11/18/2026 10:41:42 PM
+CommandLine  : C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -noexit -command "try { . \"c:\Users\DELL\AppData\Local\Programs\Kiro\resources\app\out\vs\workbench\contrib\terminal\common\scripts\shellIntegration.ps1\" } catch {}"
+
+ProcessId    : 6516
+Name         : powershell.exe
+CreationDate : 11/18/2026 11:04:38 PM
+CommandLine  : C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -noexit -command "try { . \"c:\Users\DELL\AppData\Local\Programs\Kiro\resources\app\out\vs\workbench\contrib\terminal\common\scripts\shellIntegration.ps1\" } catch {}"
+
+ProcessId    : 20200
+Name         : powershell.exe
+CreationDate : 11/18/2026 11:07:13 PM
+CommandLine  : C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -noexit -command "try { . \"c:\Users\DELL\AppData\Local\Programs\Kiro\resources\app\out\vs\workbench\contrib\terminal\common\scripts\shellIntegration.ps1\" } catch {}"
+
+ProcessId    : 8352
+Name         : powershell.exe
+CreationDate : 11/18/2026 11:10:09 PM
+CommandLine  : "C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -ExecutionPolicy Bypass -File c:/xampp/htdocs/word-pdf-tool/.agents/tasks/conversion-formatting/scratch/iter1.ps1
+
+ProcessId    : 21576
+Name         : powershell.exe
+CreationDate : 11/18/2026 11:10:30 PM
+CommandLine  : C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -noexit -command "try { . \"c:\Users\DELL\AppData\Local\Programs\Kiro\resources\app\out\vs\workbench\contrib\terminal\common\scripts\shellIntegration.ps1\" } catch {}"
+
+ProcessId    : 16248
+Name         : powershell.exe
+CreationDate : 11/18/2026 11:10:43 PM
+CommandLine  : "C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -ExecutionPolicy Bypass -File c:/xampp/htdocs/word-pdf-tool/.agents/tasks/conversion-formatting/scratch/run_tests.ps1 -filter FormattingTest|PdfToWordConversionTest -out 
+               c:/xampp/htdocs/word-pdf-tool/.agents/tasks/conversion-formatting/scratch/new-tests.txt
+
+ProcessId    : 22968
+Name         : php.exe
+CreationDate : 11/18/2026 11:10:44 PM
+CommandLine  : "C:\xampp\php\php.exe" artisan test --filter=FormattingTest|PdfToWordConversionTest
+
+ProcessId    : 14100
+Name         : php.exe
+CreationDate : 11/18/2026 11:10:45 PM
+CommandLine  : C:\xampp\php\php.exe  vendor/phpunit/phpunit/phpunit "--configuration=C:\xampp\htdocs\word-pdf-tool\phpunit.xml" --no-output "--filter=FormattingTest|PdfToWordConversionTest"
+
+ProcessId    : 14048
+Name         : soffice.bin
+CreationDate : 11/18/2026 11:11:50 PM
+CommandLine  : "C:\Program Files\LibreOffice\program\soffice.exe" "-env:UserInstallation=file:///C:/Users/DELL/AppData/Local/Temp/lo_profiles/81da9e02-2549-4f24-a64b-0a05cf9f8e68" "--headless" "--norestore" "--nofirststartwizard" "--convert-to" "pdf" "--outdir" 
+               "C:\xampp\htdocs\word-pdf-tool\storage\app\temp_conversions\81da9e02-2549-4f24-a64b-0a05cf9f8e68" "C:\xampp\htdocs\word-pdf-tool\storage\app\temp_conversions\81da9e02-2549-4f24-a64b-0a05cf9f8e68\document.docx" "-env:OOO_CWD=2C:\\xampp\\htdocs\\word-pdf-tool"
+
+ProcessId    : 20968
+Name         : powershell.exe
+CreationDate : 11/18/2026 11:11:51 PM
+CommandLine  : "C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -ExecutionPolicy Bypass -File c:/xampp/htdocs/word-pdf-tool/.agents/tasks/conversion-formatting/scratch/stamp.ps1
+
+
+
+

@@ -1,0 +1,19 @@
+﻿
+   Id ProcessName StartTime             
+   -- ----------- ---------             
+  556 powershell  11/17/2026 11:01:25 PM
+ 2000 powershell  11/17/2026 10:55:53 PM
+ 2336 powershell  11/17/2026 10:54:37 PM
+ 2616 powershell  11/17/2026 10:44:32 PM
+ 8460 powershell  11/17/2026 10:51:48 PM
+13780 powershell  11/17/2026 9:30:54 PM 
+16064 powershell  11/17/2026 10:53:06 PM
+16628 powershell  11/17/2026 10:32:39 PM
+18676 powershell  11/17/2026 10:58:53 PM
+21496 powershell  11/17/2026 10:49:37 PM
+22048 powershell  11/17/2026 10:54:17 PM
+22836 powershell  11/17/2026 10:47:14 PM
+ 6400 soffice     11/17/2026 11:02:20 PM
+22080 soffice.bin 11/17/2026 11:02:20 PM
+
+

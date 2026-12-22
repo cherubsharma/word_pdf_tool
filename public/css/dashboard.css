@@ -1,0 +1,1017 @@
+/* ==========================================================================
+   Dashboard layout — Owner & User
+   Reuses the DocuLite design tokens (brand #3478f6, text #17233d, card shadows)
+   from app.css. Self-contained layout; does not affect the converter UI.
+   ========================================================================== */
+
+.dash-body {
+    margin: 0;
+    min-height: 100vh;
+    background: #f5f8fd;
+    color: #17233d;
+    overflow-x: hidden;      /* page itself never scrolls sideways */
+}
+
+/* Predictable sizing for every dashboard element (padding/border included). */
+.dash-shell,
+.dash-shell * {
+    box-sizing: border-box;
+}
+
+.dash-shell {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+    max-width: 100%;
+}
+
+/* ── Sidebar ─────────────────────────────────────────────────────────────── */
+.dash-sidebar {
+    display: flex;
+    flex-direction: column;
+    width: 248px;
+    flex-shrink: 0;
+    padding: 22px 18px;
+    background: #fff;
+    border-right: 1px solid #e8edf5;
+}
+
+.dash-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: #17233d;
+    font-size: 20px;
+    font-weight: 750;
+    letter-spacing: -.6px;
+    margin-bottom: 26px;
+}
+
+.dash-brand .brand-mark {
+    display: grid;
+    width: 32px;
+    height: 32px;
+    place-items: center;
+    border-radius: 9px;
+    color: #fff;
+    background: #3478f6;
+}
+
+.dash-brand .brand-mark svg {
+    width: 20px;
+    height: 20px;
+}
+
+.dash-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.dash-nav-link {
+    padding: 10px 13px;
+    border-radius: 9px;
+    font-size: 14.5px;
+    font-weight: 600;
+    color: #45506a;
+    transition: background .15s ease, color .15s ease;
+}
+
+.dash-nav-link:hover {
+    background: #f0f5ff;
+    color: #3478f6;
+}
+
+.dash-nav-link.is-active {
+    background: #eaf1ff;
+    color: #2c6ae0;
+}
+
+/* Non-clickable "coming soon" sidebar items */
+.dash-nav-link.is-disabled {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #aab3c6;
+    cursor: default;
+}
+
+.dash-nav-link.is-disabled:hover {
+    background: transparent;
+    color: #aab3c6;
+}
+
+.dash-soon {
+    padding: 2px 8px;
+    border-radius: 100px;
+    font-size: 10.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .4px;
+    color: #8a93a6;
+    background: #eef1f6;
+}
+
+/* Section labels inside the sidebar nav.
+   display:block + its own top padding gives clear separation from the previous
+   menu item (the flex `gap` already spaces siblings, so we only add headroom). */
+.dash-nav-section {
+    display: block;
+    margin: 0;
+    padding: 14px 13px 2px;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.4;
+    text-transform: uppercase;
+    letter-spacing: .6px;
+    color: #9aa4b8;
+}
+
+/* First section heading shouldn't get extra top padding (Dashboard sits above). */
+.dash-nav-section:first-child {
+    padding-top: 2px;
+}
+
+/* Role pill inside the recent-registrations table */
+.dash-role-pill {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 100px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: capitalize;
+}
+
+.dash-role-pill.is-owner {
+    color: #8a5a00;
+    background: #fff3dd;
+}
+
+.dash-role-pill.is-user {
+    color: #2c6ae0;
+    background: #eaf1ff;
+}
+
+.dash-sidebar-foot {
+    margin-top: auto;
+    padding-top: 18px;
+}
+
+.dash-logout {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    padding: 10px 13px;
+    border: 1px solid #ecdede;
+    border-radius: 9px;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    color: #c0504d;
+    background: #fff;
+    cursor: pointer;
+    transition: background .15s ease, border-color .15s ease;
+}
+
+.dash-logout:hover {
+    background: #fdf3f3;
+    border-color: #e4bcbc;
+}
+
+.dash-logout svg {
+    width: 18px;
+    height: 18px;
+}
+
+/* ── Main column ─────────────────────────────────────────────────────────── */
+.dash-main {
+    flex: 1 1 0;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;            /* critical: lets the column shrink below content width */
+    max-width: 100%;
+}
+
+.dash-topbar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;         /* userchip drops below the title instead of clipping */
+    gap: 12px 16px;
+    min-height: 68px;
+    padding: 12px 26px;
+    background: #fff;
+    border-bottom: 1px solid #e8edf5;
+}
+
+.dash-topbar-title {
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -.3px;
+}
+
+.dash-userchip {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-left: auto;
+    min-width: 0;            /* allow the chip (and its email) to shrink */
+}
+
+.dash-userchip-info {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.25;
+    text-align: right;
+    min-width: 0;
+}
+
+.dash-userchip-name {
+    font-size: 14px;
+    font-weight: 650;
+    color: #17233d;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.dash-userchip-email {
+    font-size: 12.5px;
+    color: #76819a;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 220px;        /* long emails truncate instead of pushing width */
+}
+
+.dash-role-badge {
+    flex-shrink: 0;          /* badge keeps its size, never clipped */
+}
+
+.dash-role-badge {
+    padding: 4px 11px;
+    border-radius: 100px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .4px;
+}
+
+.dash-role-badge.is-owner {
+    color: #8a5a00;
+    background: #fff3dd;
+}
+
+.dash-role-badge.is-user {
+    color: #2c6ae0;
+    background: #eaf1ff;
+}
+
+.dash-menu-toggle {
+    display: none;
+    width: 38px;
+    height: 38px;
+    place-items: center;
+    border: 1px solid #e3eaf5;
+    border-radius: 9px;
+    background: #fff;
+    color: #45506a;
+    cursor: pointer;
+}
+
+.dash-menu-toggle svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* ── Content ─────────────────────────────────────────────────────────────── */
+.dash-content {
+    flex: 1;
+    min-width: 0;            /* shrink inside the flex column */
+    max-width: 100%;
+    padding: 28px 26px 40px;
+    overflow-x: hidden;      /* contain any stray wide child */
+}
+
+.dash-welcome {
+    margin-bottom: 24px;
+}
+
+.dash-welcome h1 {
+    margin: 0 0 6px;
+    font-size: 24px;
+    font-weight: 750;
+    letter-spacing: -.5px;
+}
+
+.dash-welcome p {
+    margin: 0;
+    font-size: 14.5px;
+    color: #65708a;
+}
+
+/* Stat cards — explicit 4 / 2 / 1 responsive columns.
+   minmax(0, 1fr) (not the default minmax(auto, 1fr)) lets tracks shrink so a
+   long value can never force horizontal overflow. */
+.dash-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 26px;
+}
+
+.dash-stat-card {
+    min-width: 0;            /* allow the card to shrink inside its grid track */
+    padding: 20px;
+    border: 1px solid #e8edf5;
+    border-radius: 13px;
+    background: #fff;
+    box-shadow: 0 6px 20px rgba(39, 68, 119, .05);
+}
+
+.dash-stat-label {
+    margin: 0 0 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #76819a;
+}
+
+.dash-stat-value {
+    margin: 0;
+    font-size: 30px;
+    font-weight: 760;
+    letter-spacing: -1px;
+    color: #17233d;
+}
+
+/* Panels */
+.dash-panel {
+    min-width: 0;
+    max-width: 100%;
+    padding: 22px;
+    border: 1px solid #e8edf5;
+    border-radius: 13px;
+    background: #fff;
+    box-shadow: 0 6px 20px rgba(39, 68, 119, .05);
+    margin-bottom: 20px;
+}
+
+/* Horizontal-scroll wrapper for wide tables: the table scrolls inside this
+   box on narrow screens instead of forcing the whole page to overflow. */
+.dash-table-scroll {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.dash-panel h2 {
+    margin: 0 0 4px;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.dash-panel .dash-panel-sub {
+    margin: 0 0 16px;
+    font-size: 13.5px;
+    color: #76819a;
+}
+
+/* Recent users table */
+.dash-table {
+    width: 100%;
+    min-width: 520px;        /* keeps columns readable; scrolls within wrapper if narrower */
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.dash-table th {
+    text-align: left;
+    padding: 9px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .4px;
+    color: #76819a;
+    border-bottom: 1px solid #eef2f8;
+    white-space: nowrap;
+}
+
+.dash-table td {
+    padding: 11px 12px;
+    border-bottom: 1px solid #f1f5fa;
+    color: #28344f;
+}
+
+.dash-table tr:last-child td {
+    border-bottom: 0;
+}
+
+.dash-empty {
+    padding: 22px;
+    text-align: center;
+    font-size: 14px;
+    color: #76819a;
+    background: #f8fafe;
+    border: 1px dashed #d8e3f3;
+    border-radius: 10px;
+}
+
+/* Account + tools cards (user dashboard) */
+.dash-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+}
+
+.dash-account-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid #f1f5fa;
+    font-size: 14px;
+}
+
+.dash-account-row:last-child {
+    border-bottom: 0;
+}
+
+.dash-account-row .label {
+    color: #76819a;
+    font-weight: 600;
+}
+
+.dash-account-row .value {
+    color: #17233d;
+    text-align: right;
+    word-break: break-word;
+}
+
+.dash-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 6px;
+    padding: 11px 18px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 650;
+    color: #fff;
+    background: #3478f6;
+    box-shadow: 0 6px 16px rgba(52, 120, 246, .22);
+    transition: background .15s ease, transform .15s ease;
+}
+
+.dash-cta:hover {
+    background: #2c6ae0;
+    transform: translateY(-1px);
+}
+
+/* ── User Management ─────────────────────────────────────────────────────── */
+
+/* Flash messages */
+.dash-flash {
+    margin-bottom: 18px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.dash-flash.is-success {
+    color: #15724a;
+    background: #e3f6ec;
+    border: 1px solid #bce6cf;
+}
+
+.dash-flash.is-error {
+    color: #a3342f;
+    background: #fdecec;
+    border: 1px solid #f3c7c5;
+}
+
+/* Search form */
+.dash-search {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.dash-search-input {
+    flex: 1 1 240px;
+    min-width: 0;
+    padding: 10px 13px;
+    border: 1px solid #dce4f0;
+    border-radius: 9px;
+    font: inherit;
+    font-size: 14px;
+    color: #17233d;
+    background: #fff;
+}
+
+.dash-search-input:focus {
+    outline: none;
+    border-color: #3478f6;
+    box-shadow: 0 0 0 3px rgba(52, 120, 246, .15);
+}
+
+.dash-search-btn {
+    margin-top: 0;
+}
+
+/* Status pills */
+.dash-status-pill {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 100px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.dash-status-pill.is-active {
+    color: #15724a;
+    background: #e3f6ec;
+}
+
+.dash-status-pill.is-inactive {
+    color: #8a93a6;
+    background: #eef1f6;
+}
+
+/* Row action buttons */
+.dash-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.dash-actions-foot {
+    margin-top: 20px;
+}
+
+.dash-actions form {
+    margin: 0;
+}
+
+.dash-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border: 1px solid #dce4f0;
+    border-radius: 8px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    color: #2c6ae0;
+    background: #fff;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background .15s ease, border-color .15s ease, color .15s ease;
+}
+
+.dash-btn:hover {
+    background: #f0f5ff;
+    border-color: #c4d6f6;
+}
+
+.dash-btn:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(52, 120, 246, .22);
+}
+
+.dash-btn.is-ok {
+    color: #15724a;
+    border-color: #bce6cf;
+}
+
+.dash-btn.is-ok:hover {
+    background: #e3f6ec;
+}
+
+.dash-btn.is-warn {
+    color: #8a5a00;
+    border-color: #f0dcae;
+}
+
+.dash-btn.is-warn:hover {
+    background: #fff3dd;
+}
+
+.dash-btn.is-danger {
+    color: #c0504d;
+    border-color: #ecc6c4;
+}
+
+.dash-btn.is-danger:hover {
+    background: #fdf3f3;
+    border-color: #e4bcbc;
+}
+
+.dash-self-note {
+    font-size: 12.5px;
+    color: #9aa4b8;
+    font-style: italic;
+}
+
+/* Pagination wrapper */
+.dash-pagination {
+    margin-top: 18px;
+    font-size: 14px;
+}
+
+/* ── Responsive ──────────────────────────────────────────────────────────── */
+
+/* Wide tablets / small desktops: 4 → 2 columns of stat cards. */
+@media (max-width: 1100px) {
+    .dash-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Tablet & below: sidebar becomes an off-canvas drawer; menu toggle appears. */
+@media (max-width: 860px) {
+    .dash-sidebar {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 40;
+        transform: translateX(-100%);
+        transition: transform .22s ease;
+        box-shadow: 0 10px 40px rgba(20, 40, 80, .18);
+    }
+    .dash-sidebar.is-open {
+        transform: translateX(0);
+    }
+    .dash-menu-toggle {
+        display: grid;
+    }
+    .dash-content {
+        padding: 22px 18px 34px;
+    }
+}
+
+/* Narrow mobile: single-column stats; keep the user chip readable (not hidden).
+   The topbar already wraps, so the name/email/badge sit on their own row. */
+@media (max-width: 560px) {
+    .dash-stats {
+        grid-template-columns: 1fr;
+    }
+    .dash-topbar {
+        padding: 12px 18px;
+    }
+    .dash-userchip {
+        margin-left: 0;
+    }
+    .dash-userchip-email {
+        max-width: 60vw;
+    }
+}
+
+/* ── User Management: header row with Create button ─────────────────────── */
+.dash-header-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+}
+
+.dash-header-row .dash-welcome {
+    margin-bottom: 0;
+}
+
+.dash-create-btn {
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+.dash-create-btn span {
+    font-size: 16px;
+    line-height: 1;
+}
+
+/* ── Create / Edit user forms ───────────────────────────────────────────── */
+.dash-form-panel {
+    max-width: 560px;
+}
+
+.dash-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.dash-field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.dash-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #17233d;
+}
+
+.dash-input {
+    width: 100%;
+    height: 44px;
+    padding: 0 13px;
+    border: 1.5px solid #dfe6f1;
+    border-radius: 9px;
+    font-size: 14.5px;
+    color: #17233d;
+    background: #fbfdff;
+    transition: border-color .18s ease, box-shadow .18s ease;
+}
+
+.dash-input:focus {
+    outline: none;
+    border-color: #3478f6;
+    box-shadow: 0 0 0 3px rgba(52, 120, 246, .15);
+    background: #fff;
+}
+
+.dash-input.is-invalid {
+    border-color: #e05a5a;
+    box-shadow: 0 0 0 3px rgba(224, 90, 90, .12);
+}
+
+.dash-field-error {
+    font-size: 12.5px;
+    font-weight: 500;
+    color: #d64545;
+}
+
+.dash-form-divider {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 6px 0 2px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    color: #9aa4b8;
+}
+
+.dash-form-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: #e8edf5;
+}
+
+.dash-form-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 6px;
+}
+
+@media (max-width: 560px) {
+    .dash-create-btn {
+        width: 100%;
+        justify-content: center;
+    }
+    .dash-form-panel {
+        max-width: 100%;
+    }
+}
+
+/* ── Conversion History ─────────────────────────────────────────────────
+   Lightweight additions that reuse the existing dashboard tokens (panels,
+   tables, status pills, stat cards, search). Only the tool badges and the
+   filter-row layout are new. Brand #3478f6, text #17233d. */
+
+/* Filter form: wraps responsively and reuses .dash-field/.dash-input. */
+.dash-filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.dash-filter-row .dash-field {
+    min-width: 150px;
+    flex: 1 1 150px;
+}
+
+.dash-filter-row .dash-form-actions {
+    margin-top: 0;
+}
+
+/* Tool badge (metadata-only label in the Tool column). */
+.dash-tool-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 600;
+    line-height: 1.6;
+    color: #17233d;
+    background: #eef2fb;
+    border: 1px solid #dce4f5;
+    white-space: nowrap;
+}
+
+.dash-tool-badge.is-word-to-pdf {
+    color: #1d4ed8;
+    background: #e8f0ff;
+    border-color: #c9ddff;
+}
+
+.dash-tool-badge.is-pdf-to-word {
+    color: #047857;
+    background: #e5f6ef;
+    border-color: #c3ebda;
+}
+
+.dash-tool-badge.is-image-to-pdf {
+    color: #b45309;
+    background: #fdf1e3;
+    border-color: #f6ddc0;
+}
+
+.dash-tool-badge.is-qr-generator {
+    color: #6d28d9;
+    background: #f1ebfd;
+    border-color: #ddcdf7;
+}
+
+@media (max-width: 560px) {
+    .dash-filter-row .dash-field {
+        flex: 1 1 100%;
+    }
+}
+
+/* ── Profile: password field with visibility toggle ─────────────────────── */
+.dash-password-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.dash-password-wrap .dash-input {
+    padding-right: 64px;
+}
+
+.dash-password-toggle {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    padding: 5px 10px;
+    border: 1px solid #dfe6f1;
+    border-radius: 7px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #3478f6;
+    background: #f4f8ff;
+    cursor: pointer;
+    transition: background .15s ease;
+}
+
+.dash-password-toggle:hover {
+    background: #e8f1ff;
+}
+
+/* ── Application Settings ─────────────────────────────────────────────── */
+.dash-brand-logo { width: 32px; height: 32px; object-fit: contain; border-radius: 8px; }
+.dash-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; border-bottom: 1px solid #dfe6f1; }
+.dash-tab {
+    padding: 10px 16px; border: 0; border-bottom: 2px solid transparent; background: none;
+    font: inherit; font-weight: 600; color: #17233d; cursor: pointer;
+}
+.dash-tab:hover { color: #3478f6; }
+.dash-tab.is-active { color: #3478f6; border-bottom-color: #3478f6; }
+.dash-tab-pane[hidden] { display: none; }
+.dash-preview-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; margin-bottom: 18px; }
+.dash-preview-card { border: 1px solid #dfe6f1; border-radius: 12px; padding: 14px; background: #f9fbff; }
+.dash-preview-box { display: flex; align-items: center; justify-content: center; min-height: 90px; margin: 8px 0; }
+.dash-preview { max-width: 100%; max-height: 90px; border-radius: 8px; }
+.dash-hint { display: block; margin-top: 4px; font-size: 12.5px; color: #6b7a99; }
+.dash-info-table { width: 100%; border-collapse: collapse; }
+.dash-info-table th, .dash-info-table td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #eef2f8; }
+.dash-info-table th { width: 40%; color: #6b7a99; font-weight: 600; }
+.dash-btn-secondary {
+    display: inline-block; padding: 10px 18px; border: 1px solid #dfe6f1; border-radius: 10px;
+    background: #fff; color: #17233d; font: inherit; font-weight: 600; cursor: pointer;
+}
+.dash-btn-secondary:hover { background: #f4f8ff; }
+@media (max-width: 560px) {
+    .dash-tab { flex: 1 1 45%; text-align: center; }
+    .dash-info-table th, .dash-info-table td { display: block; width: 100%; }
+}
+
+/* ==========================================================================
+   Owner Analytics (.an-*)
+   ========================================================================== */
+.an-section { margin-top: 24px; min-width: 0; }
+.an-heading { font-size: 1.15rem; margin: 0 0 14px; color: #17233d; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.an-subheading { font-size: 1rem; margin: 24px 0 12px; color: #17233d; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.an-scope { display: inline-block; padding: 2px 10px; border-radius: 999px; background: #e8efff; color: #1f4fb8; font-size: .72rem; font-weight: 600; letter-spacing: .02em; }
+.an-scope.is-range { background: #e6f6ee; color: #146c43; }
+.an-note { margin: 12px 0 0; color: #4a5a78; font-size: .85rem; line-height: 1.5; }
+.an-stats { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
+.an-filter { align-items: flex-end; }
+.an-filter .dash-field { min-width: 0; }
+.an-filter-panel .dash-flash ul { margin: 6px 0 0; padding-left: 18px; }
+.an-legend { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 0 0 10px; padding: 0; font-size: .85rem; color: #17233d; }
+.an-swatch { display: inline-block; width: 12px; height: 12px; border-radius: 2px; vertical-align: -1px; margin-right: 4px; }
+.an-swatch.is-completed { background: #3478f6; }
+.an-swatch.is-failed { background: repeating-linear-gradient(45deg, #d64545 0 3px, #f6c9c9 3px 6px); }
+.an-chart { overflow-x: auto; max-width: 100%; border: 1px solid #e3eaf6; border-radius: 10px; padding: 8px; background: #fff; }
+.an-chart svg { display: block; max-width: none; height: auto; }
+.an-trend-table { margin-top: 16px; max-height: 360px; overflow-y: auto; }
+.an-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@media (max-width: 1024px) {
+    .an-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 768px) {
+    .an-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .an-filter { flex-direction: column; align-items: stretch; }
+    .an-filter .dash-field, .an-filter .dash-form-actions { width: 100%; }
+    .an-heading { font-size: 1.05rem; }
+}
+@media (max-width: 480px) {
+    .an-stats { grid-template-columns: minmax(0, 1fr); }
+    .an-note { font-size: .8rem; }
+}
+/* ==========================================================================
+   User Dashboard (.ud-*)
+   ========================================================================== */
+.ud-section { margin-top: 24px; min-width: 0; }
+.ud-sub { margin: 4px 0 0; color: #4a5a78; font-size: .8rem; }
+.ud-tools { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.ud-tool-card { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; min-width: 0; padding: 16px; border: 1px solid #e3eaf6; border-radius: 12px; background: #fff; color: #17233d; text-decoration: none; transition: border-color .15s, box-shadow .15s, transform .15s; }
+.ud-tool-card:hover { border-color: #c4d6f6; box-shadow: 0 4px 14px rgba(52, 120, 246, .12); transform: translateY(-1px); }
+.ud-tool-card:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(52, 120, 246, .3); }
+.ud-tool-desc { font-size: .85rem; color: #4a5a78; overflow-wrap: anywhere; }
+.ud-split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.ud-split > .dash-panel { min-width: 0; }
+.ud-account-links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 16px; }
+.ud-disabled { display: inline-block; padding: 8px 14px; border-radius: 10px; background: #eef1f6; color: #8a93a6; font-size: .9rem; cursor: not-allowed; }
+@media (max-width: 1024px) {
+    .ud-tools { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ud-split { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 768px) {
+    .ud-section { margin-top: 18px; }
+    .ud-split { gap: 18px; }
+    .ud-tool-card { padding: 14px; }
+}
+@media (max-width: 480px) {
+    .ud-tools { grid-template-columns: minmax(0, 1fr); }
+    .ud-account-links { flex-direction: column; align-items: stretch; }
+}
+
+/* Password visibility toggle (.password-field / .password-toggle) */
+.password-field {
+    position: relative;
+}
+
+.password-field .dash-input {
+    padding-right: 46px;
+}
+
+.password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 5px;
+    transform: translateY(-50%);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: #8a94a8;
+    cursor: pointer;
+    transition: color .18s ease;
+}
+
+.password-toggle:hover,
+.password-toggle:focus-visible {
+    color: #3478f6;
+}
+
+.password-toggle:focus-visible {
+    outline: 2px solid #3478f6;
+    outline-offset: 1px;
+}
+
+.password-toggle .pw-icon[hidden] {
+    display: none;
+}

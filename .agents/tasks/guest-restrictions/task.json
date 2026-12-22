@@ -1,0 +1,7 @@
+{
+  "task_id": "guest-restrictions",
+  "task_description": "Guest access policy for DocuLite: guests may use Word to PDF, PDF to Word and Image to PDF only for documents of at most 10 pages per request (server-verified, no lifetime counter); the QR Code Generator requires login (backend and frontend). Authenticated users (owner and user) are unrestricted beyond existing limits.",
+  "status": "pending",
+  "feature_order": ["FEAT-001", "FEAT-002"],
+  "blocked_reason": null
+}

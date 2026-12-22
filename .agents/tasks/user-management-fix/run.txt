@@ -1,0 +1,365 @@
+PHP Warning:  Module "gd" is already loaded in Unknown on line 0
+
+Warning: Module "gd" is already loaded in Unknown on line 0
+
+Warning: Module "gd" is already loaded in Unknown on line 0
+PHP Warning:  Module "gd" is already loaded in Unknown on line 0
+
+   WARN  Metadata found in doc-comment for method Tests\Feature\Owner\UserManagementValidationTest::test_any_case_email_is_accepted_and_stored_canonical(). Metadata in doc-comments is deprecated and will no longer be supported in PHPUnit 12. Update your test code to use attributes instead.
+
+   PASS  Tests\Unit\ExampleTest
+  ✓ that true is true                                            0.01s  
+
+   PASS  Tests\Feature\Auth\AuthenticationTest
+  ✓ login screen can be rendered                                 0.52s  
+  ✓ login screen renders accessible password toggle              0.05s  
+  ✓ user can login with valid credentials                        0.10s  
+  ✓ login is rejected with invalid password                      0.28s  
+  ✓ login error message is generic and does not reveal email ex… 0.28s  
+  ✓ owner logging in is redirected to owner dashboard            0.07s  
+  ✓ authenticated user can logout and session is invalidated     0.07s  
+  ✓ login is rate limited after too many attempts                1.24s  
+
+   PASS  Tests\Feature\Auth\DashboardTest
+  ✓ owner can access owner dashboard                             0.17s  
+  ✓ regular user cannot access owner dashboard                   0.08s  
+  ✓ user can access user dashboard                               0.08s  
+  ✓ owner cannot access user dashboard                           0.09s  
+  ✓ guest cannot access either dashboard                         0.07s  
+  ✓ login redirects owner to owner dashboard                     0.10s  
+  ✓ login redirects user to user dashboard                       0.08s  
+  ✓ home dispatcher redirects by role                            0.11s  
+  ✓ owner statistics reflect actual database records             0.09s  
+  ✓ owner dashboard handles recent users list                    0.07s  
+  ✓ owner dashboard new this month counts only current month     0.07s  
+  ✓ owner dashboard role counts use spatie assignments           0.08s  
+  ✓ owner dashboard recent users are newest first                0.10s  
+  ✓ owner dashboard renders when only the owner exists           0.08s  
+  ✓ user dashboard does not expose other users data              0.07s  
+  ✓ dashboard does not leak password hash or remember token      0.07s  
+
+   PASS  Tests\Feature\Auth\OwnerSeederTest
+  ✓ placeholder password guard rejects the example value         0.07s  
+  ✓ seeder creates new owner with owner role                     0.06s  
+  ✓ rerun is idempotent and preserves password                   0.06s  
+  ✓ seeder refuses to promote an existing normal user            0.05s  
+  ✓ seeder does not modify unrelated users                       0.06s  
+
+   PASS  Tests\Feature\Auth\RegistrationTest
+  ✓ registration screen can be rendered                          0.06s  
+  ✓ new user can register and is assigned only the user role     0.06s  
+  ✓ password is hashed not stored in plain text                  0.06s  
+  ✓ registration rejects duplicate email                         0.33s  
+  ✓ registration requires matching password confirmation         0.09s  
+  ✓ visitor cannot escalate to owner via request fields          0.07s  
+
+   PASS  Tests\Feature\Auth\RegistrationValidationTest
+  ✓ empty submission reports all required fields together        0.09s  
+  ✓ uppercase padded email is normalised and stored lowercase    0.13s  
+  ✓ invalid email errors only on email                           0.10s  
+  ✓ duplicate email is rejected case insensitively               0.09s  
+  ✓ matching passwords register successfully                     0.08s  
+  ✓ identical unusual passwords are accepted as matching         0.10s  
+  ✓ mismatched passwords show confirmation error and create no…  0.06s  
+  ✓ short password is rejected                                   0.06s  
+  ✓ register form markup wires each toggle to its own input      0.07s  
+  ✓ toggle script never touches input values                     0.05s  
+  ✓ multiple invalid fields are all reported together            0.06s  
+  ✓ public registration assigns exactly the user role            0.06s  
+  ✓ injected privileged fields are ignored                       0.05s  
+  ✓ owner only routes are forbidden for newly registered user a… 0.08s  
+  ✓ login accepts mixed case and padded email                    0.05s  
+  ✓ login with wrong password still fails                        0.25s  
+  ✓ login throttle key uses the normalised email                 1.13s  
+  ✓ successful registration shows success message on dashboard   0.07s  
+  ✓ flash message is rendered by the dashboard after registrati… 0.06s  
+  ✓ register request does not stop on first failure              0.04s  
+  ✓ client validation script contains expected rules             0.05s  
+
+   PASS  Tests\Feature\Auth\RouteAccessTest
+  ✓ guest is redirected from authenticated only home             0.06s  
+  ✓ authenticated user is redirected away from guest only pages  0.05s  
+  ✓ home landing dispatches authenticated user to their dashboa… 0.05s  
+  ✓ converter homepage remains public                            0.05s  
+
+   PASS  Tests\Feature\ConversionHistoryPageTest
+  ✓ owner sees all rows from multiple users                      0.07s  
+  ✓ regular user gets 403 on owner page                          0.05s  
+  ✓ guest is redirected from owner page                          0.05s  
+  ✓ guest is redirected from user page                           0.05s  
+  ✓ user sees only their own rows                                0.06s  
+  ✓ user cannot read another users history via request param     0.06s  
+  ✓ user empty state renders for new user                        0.06s  
+  ✓ owner search by user name and email narrows results          0.07s  
+  ✓ owner tool filter narrows results                            0.07s  
+  ✓ owner status filter narrows results                          0.06s  
+  ✓ owner date range filter narrows results                      0.06s  
+  ✓ owner pagination preserves filter query string               0.07s  
+  ✓ owner stats reflect real aggregates                          0.07s  
+  ✓ user stats scoped to auth user                               0.06s  
+  ✓ deleting a user preserves history and nulls user id          0.06s  
+
+   PASS  Tests\Feature\ConversionHistoryTrackingTest
+  ✓ word to pdf success creates one completed row for auth user  0.08s  
+  ✓ word to pdf 503 records failed row with sanitized message    0.05s  
+  ✓ word to pdf throwable records failed row and returns 500     0.07s  
+  ✓ guest word to pdf success creates no row                     0.05s  
+  ✓ word to pdf validation failure creates no row                0.05s  
+  ✓ status endpoint creates no history row                       0.05s  
+  ✓ tracking failure does not break conversion response          0.05s  
+  ✓ pdf to word success creates completed row                    0.05s  
+  ✓ image to pdf success creates row with image count            0.06s  
+  ✓ repeated calls create distinct rows one per call             0.06s  
+
+   PASS  Tests\Feature\DocumentConversionTest
+  ✓ conversion fails when no file uploaded                       0.03s  
+  ✓ conversion rejects unsupported extensions                    0.09s  
+  ✓ status endpoint returns readiness status                     0.03s  
+  ✓ conversion returns 503 when libreoffice not installed        0.03s  
+  ✓ conversion succeeds and returns pdf download                 0.03s  
+  ✓ conversion accepts doc files                                 0.02s  
+
+   PASS  Tests\Feature\EmailNormalizationTest
+  ✓ create stores uppercase email lowercased                     0.06s  
+  ✓ create trims whitespace tabs and newlines                    0.06s  
+  ✓ create rejects differently cased duplicate                   0.06s  
+  ✓ create rejects blank and invalid email                       0.13s  
+  ✓ create authorization is enforced                             0.12s  
+  ✓ create still ignores injected role                           0.12s  
+  ✓ update normalises uppercase email                            0.06s  
+  ✓ update accepts same email in other case or padding           0.06s  
+  ✓ update rejects another users email in any case               0.06s  
+  ✓ update rejects blank email                                   0.08s  
+  ✓ update still blocks owner accounts and non owners            0.08s  
+  ✓ profile normalises email with data set "owner profile"       0.05s  
+  ✓ profile normalises email with data set "user profile"        0.06s  
+  ✓ profile keeps current email in any case with data set "owne… 0.07s  
+  ✓ profile keeps current email in any case with data set "user… 0.05s  
+  ✓ profile rejects another users email in any case with data s… 0.05s  
+  ✓ profile rejects another users email in any case with data s… 0.05s  
+  ✓ profile rejects blank email with data set "owner profile"    0.05s  
+  ✓ profile rejects blank email with data set "user profile"     0.05s  
+  ✓ profile ignores role permission and status injection with d… 0.06s  
+  ✓ profile ignores role permission and status injection with d… 0.05s  
+  ✓ password change flows still work                             0.06s  
+
+   PASS  Tests\Feature\ExampleTest
+  ✓ the application returns a successful response                0.04s  
+
+   PASS  Tests\Feature\LogoutConfirmationTest
+  ✓ dashboard has logout form and confirmation script with data… 0.05s  
+  ✓ dashboard has logout form and confirmation script with data… 0.05s  
+  ✓ logout post ends session and dashboard requires login with…  0.05s  
+  ✓ logout post ends session and dashboard requires login with…  0.04s  
+  ✓ logout get is not allowed                                    1.38s  
+  ✓ authenticated dashboard is not publicly cacheable            0.06s  
+
+Cache-Control: no-cache, private
+
+   PASS  Tests\Feature\Owner\AnalyticsTest
+  ✓ owner can access                                             0.06s  
+  ✓ normal user gets 403                                         0.05s  
+  ✓ guest is redirected to login                                 0.05s  
+  ✓ all time overview counts and ignores range                   0.06s  
+  ✓ last 7 days boundaries                                       0.06s  
+  ✓ default is last 30 days                                      0.06s  
+  ✓ last 90 days and this year                                   0.07s  
+  ✓ custom range is inclusive                                    0.06s  
+  ✓ trend zero fills days                                        0.06s  
+  ✓ tool stats                                                   0.07s  
+  ✓ success rate values                                          0.07s  
+  ✓ success rate zero total has no error                         0.06s  
+  ✓ top users order tiebreak and limit                           0.07s  
+  ✓ top users html has no sensitive data                         0.06s  
+  ✓ user stats                                                   0.07s  
+  ✓ empty database zero state                                    0.05s  
+  ✓ invalid input redirects with errors and default data with d… 0.07s  
+  ✓ invalid input redirects with errors and default data with d… 0.08s  
+  ✓ invalid input redirects with errors and default data with d… 0.07s  
+  ✓ invalid input redirects with errors and default data with d… 0.07s  
+  ✓ invalid input redirects with errors and default data with d… 0.07s  
+  ✓ invalid input redirects with errors and default data with d… 0.07s  
+  ✓ invalid input redirects with errors and default data with d… 0.07s  
+  ✓ invalid input redirects with errors and default data with d… 0.07s  
+  ✓ max span 366 days is allowed                                 0.08s  
+  ✓ end today is allowed                                         0.05s  
+  ✓ recent limit order and no sensitive fields                   0.08s  
+  ✓ html labels and navigation                                   0.06s  
+
+   PASS  Tests\Feature\Owner\ApplicationBrandingTest
+  ✓ logo upload stores relative path                             0.10s  
+  ✓ favicon png accepted and ico accepted                        0.08s  
+  ✓ invalid and oversize uploads rejected                        0.08s  
+  ✓ replacing logo deletes old file only after success           0.07s  
+  ✓ failed db update keeps old branding and cleans new file      0.08s  
+
+   PASS  Tests\Feature\Owner\ApplicationSettingTest
+  ✓ owner can view settings page                                 0.06s  
+  ✓ owner sidebar links to settings                              0.07s  
+  ✓ regular user gets 403 everywhere                             0.06s  
+  ✓ guest is redirected to login                                 0.05s  
+  ✓ general settings save and flash                              0.05s  
+  ✓ invalid email and missing name rejected                      0.05s  
+  ✓ empty optional field clears value                            0.05s  
+  ✓ saved values prefill form                                    0.06s  
+  ✓ missing settings fall back to defaults                       0.05s  
+  ✓ conversion settings validation                               0.08s  
+  ✓ system info shows whitelist and no secrets                   0.05s  
+  ✓ cache is invalidated after update                            0.05s  
+  ✓ service set many ignores unknown keys and avoids duplicates  0.05s  
+  ✓ missing table falls back to defaults                         0.05s  
+
+   PASS  Tests\Feature\Owner\ConversionSettingsEnforcementTest
+  ✓ word limit is enforced                                       0.04s  
+  ✓ word defaults unchanged and extensions still enforced        0.03s  
+  ✓ pdf to word limit is enforced                                0.03s  
+  ✓ image count setting is enforced                              0.03s  
+  ✓ image size setting is enforced                               0.03s  
+  ✓ image defaults unchanged and bad extension rejected          0.11s  
+
+   PASS  Tests\Feature\Owner\ProfileTest
+  ✓ owner can view profile                                       0.07s  
+  ✓ regular user cannot access owner profile                     0.09s  
+  ✓ guest is redirected to login                                 0.06s  
+  ✓ owner can update name                                        0.05s  
+  ✓ owner can update email                                       0.05s  
+  ✓ duplicate email is rejected                                  0.08s  
+  ✓ current email can remain unchanged                           0.05s  
+  ✓ invalid profile data is rejected                             0.05s  
+  ✓ role and permissions cannot be changed through profile form  0.06s  
+  ✓ incorrect current password is rejected                       0.05s  
+  ✓ new password and confirmation must match                     0.06s  
+  ✓ password is stored hashed and owner can login with it        0.07s  
+  ✓ owner stays logged in after password change                  0.05s  
+
+   PASS  Tests\Feature\Owner\UserManagementTest
+  ✓ owner can view user list                                     0.06s  
+  ✓ regular user cannot view user list                           0.05s  
+  ✓ guest is redirected to login from user list                  0.05s  
+  ✓ search matches by name                                       0.06s  
+  ✓ search matches by email                                      0.06s  
+  ✓ pagination preserves search term                             0.12s  
+  ✓ show page displays details without password hash             0.06s  
+  ✓ new registration is active by default                        0.05s  
+  ✓ factory user is active by default                            0.05s  
+  ✓ deactivated user cannot log in                               0.05s  
+  ✓ mid session deactivation logs user out on next request       0.06s  
+  ✓ owner can deactivate then activate an eligible user          0.10s  
+  ✓ owner cannot deactivate self                                 0.11s  
+  ✓ last active owner cannot be deactivated                      0.05s  
+  ✓ owner can deactivate another owner when more than one activ… 0.06s  
+  ✓ owner cannot delete self                                     0.06s  
+  ✓ last owner cannot be deleted                                 0.05s  
+  ✓ owner can delete another owner when more than one exists     0.09s  
+  ✓ get to status url is not a state change                      1.45s  
+  ✓ get to destroy url resolves to show not delete               0.13s  
+  ✓ status is forbidden for regular user                         0.08s  
+  ✓ status redirects guest to login                              0.05s  
+  ✓ destroy is forbidden for regular user                        0.06s  
+  ✓ destroy redirects guest to login                             0.06s  
+  ✓ owner can open create form                                   0.09s  
+  ✓ owner can create a normal user                               0.06s  
+  ✓ create rejects duplicate email                               0.06s  
+  ✓ create rejects invalid data                                  0.06s  
+  ✓ create ignores injected role and permission fields           0.06s  
+  ✓ regular user and guest cannot access create                  0.06s  
+  ✓ guest cannot access create                                   0.05s  
+  ✓ owner can open edit form for normal user                     0.08s  
+  ✓ owner can update name and email                              0.06s  
+  ✓ update accepts unchanged email                               0.06s  
+  ✓ update rejects email conflict with another account           0.06s  
+  ✓ update with new password hashes and changes it               0.06s  
+  ✓ update rejects mismatched password confirmation              0.07s  
+  ✓ edit cannot target an owner account                          0.07s  
+  ✓ owner cannot edit own account here                           0.05s  
+  ✓ update does not change role via injected fields              0.06s  
+  ✓ regular user and guest cannot access edit                    0.06s  
+  ✓ guest cannot access edit                                     0.05s  
+
+   PASS  Tests\Feature\Owner\UserManagementValidationTest
+  ✓ matching password is accepted hashed once and can log in     0.09s  
+  ✓ mismatched confirmation is rejected                          0.06s  
+  ✓ missing password is required                                 0.06s  
+  ✓ missing confirmation has its own required error              0.07s  
+  ✓ empty create post returns all mandatory errors together      0.06s  
+  ✓ multiple invalid fields report together                      0.06s  
+  ✓ rendered create form structure and error placement           0.07s  
+  ✓ client validation script is present and has no lowercase ru… 0.07s  
+  ✓ any case email is accepted and stored canonical with data s… 0.06s  
+  ✓ any case email is accepted and stored canonical with data s… 0.06s  
+  ✓ any case email is accepted and stored canonical with data s… 0.06s  
+  ✓ any case email is accepted and stored canonical with data s… 0.06s  
+  ✓ any case email is accepted and stored canonical with data s… 0.06s  
+  ✓ invalid email formats are rejected                           0.07s  
+  ✓ case variant duplicate is rejected without second row        0.06s  
+  ✓ edit accepts own email in other case and rejects others ema… 0.06s  
+  ✓ edit blank password keeps hash                               0.06s  
+  ✓ edit password without confirmation errors                    0.08s  
+  ✓ edit password mismatch errors                                0.07s  
+  ✓ index shows activate and deactivate never reactivate         0.07s  
+  ✓ status flash messages use activate wording                   0.06s  
+  ✓ normal user and guest blocked from all management routes     0.07s  
+  ✓ public registration assigns only user role                   0.06s  
+  ✓ exactly one owner after creating users                       0.06s  
+
+   PASS  Tests\Feature\PasswordToggleCoverageTest
+  ✓ every password input has an accessible toggle with data set… 0.08s  
+  ✓ every password input has an accessible toggle with data set… 0.06s  
+  ✓ every password input has an accessible toggle with data set… 0.07s  
+  ✓ every password input has an accessible toggle with data set… 0.07s  
+  ✓ every password input has an accessible toggle with data set… 0.06s  
+  ✓ every password input has an accessible toggle with data set… 0.06s  
+
+   PASS  Tests\Feature\QrTrackingTest
+  ✓ guest post is rejected and creates no row                    0.05s  
+  ✓ guest html post is redirected to login                       0.05s  
+  ✓ authed post creates one completed qr row                     0.05s  
+  ✓ rapid second post is debounced                               0.05s  
+  ✓ injected payload is ignored and never stored                 0.06s  
+
+   PASS  Tests\Feature\UserDashboardTest
+  ✓ guest is redirected to login                                 0.05s  
+  ✓ owner gets 403 on user dashboard                             0.05s  
+  ✓ user gets 403 on owner routes                                0.07s  
+  ✓ inactive user is redirected to login                         0.06s  
+  ✓ zero state                                                   0.06s  
+  ✓ stats math and in progress note                              0.06s  
+  ✓ no in progress note when all finished                        0.06s  
+  ✓ null user rows are never counted                             0.05s  
+  ✓ two user isolation                                           0.07s  
+  ✓ query string cannot change the user                          0.09s  
+  ✓ page has no filenames error messages or secrets              0.06s  
+  ✓ recent rows are selected with only four columns              0.06s  
+  ✓ recent activity newest first capped at eight with history l… 0.07s  
+  ✓ trend boundaries and zero fill                               0.05s  
+  ✓ trend only counts own rows                                   0.06s  
+  ✓ svg chart and table fallback without chart library           0.07s  
+  ✓ quick access links open each tab                             0.06s  
+  ✓ account panel shows own details and links                    0.06s  
+
+   PASS  Tests\Feature\UserProfileTest
+  ✓ guest is redirected to login                                 0.06s  
+  ✓ owner is forbidden                                           0.07s  
+  ✓ inactive user is blocked                                     0.05s  
+  ✓ user sees own details only                                   0.06s  
+  ✓ forms have csrf and method spoofing                          0.06s  
+  ✓ sidebar links to profile and marks active                    0.06s  
+  ✓ owner sidebar still points to owner profile                  0.06s  
+  ✓ user can update name and email                               0.06s  
+  ✓ name validation                                              0.06s  
+  ✓ email validation                                             0.06s  
+  ✓ email unique against others but own email allowed            0.06s  
+  ✓ email is trimmed and lowercased                              0.08s  
+  ✓ injected fields are ignored                                  0.06s  
+  ✓ id tampering never affects other users                       0.08s  
+  ✓ password change succeeds and keeps user logged in            0.07s  
+  ✓ wrong current password rejected                              0.05s  
+  ✓ mismatched confirmation rejected                             0.05s  
+  ✓ weak password rejected                                       0.06s  
+  ✓ password values not rendered back                            0.06s  
+  ✓ forms do not cross update                                    0.06s  
+  ✓ errors show in correct card                                  0.08s  
+
+  Tests:    303 passed (1477 assertions)
+  Duration: 26.34s
+

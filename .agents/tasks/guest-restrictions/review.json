@@ -1,0 +1,10 @@
+{
+  "verdict": "APPROVED",
+  "findings": [
+    {"severity": "medium", "confidence": "possible", "label": "Counter vs converter parser differential", "detail": "PdfPageCounter uses the last textual object definition and ignores xref offsets, /Prev chains and free entries, so a crafted PDF could be counted lower than the converter reads it. Consider treating multi-revision PDFs as unverifiable for guests or cross-checking with the xref."},
+    {"severity": "low", "confidence": "possible", "label": "Possible false rejection of LibreOffice output", "detail": "decodeFlate throws on /DecodeParms, so predictor-compressed object streams make count() return null and a legitimate guest Word document gets the 'could not verify' 422. Check one real LibreOffice PDF on the deployment version."},
+    {"severity": "low", "confidence": "confirmed", "label": "Word tests use mocked converter output", "detail": "No real LibreOffice output is run through the counter; acceptable under the no-external-services rule but the source of the previous finding."},
+    {"severity": "info", "confidence": "confirmed", "label": "Oversized guest Word docs cost one LibreOffice run", "detail": "Documented tradeoff; bounded by upload limit and timeout; output never delivered."}
+  ],
+  "reviewDoc": "C:/xampp/htdocs/word-pdf-tool/.agents/tasks/guest-restrictions/review.md"
+}

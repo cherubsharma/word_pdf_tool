@@ -1,0 +1,78 @@
+# ============================================================
+# .dockerignore — excludes files from the Docker build context
+#
+# Keeping the build context small speeds up `docker build` and
+# prevents secrets / dev artefacts from entering the image.
+# ============================================================
+
+# --- Git -----------------------------------------------------
+.git
+.gitignore
+.gitattributes
+
+# --- Editor / IDE --------------------------------------------
+.vscode
+.idea
+.nova
+.zed
+.fleet
+*.swp
+*.swo
+Thumbs.db
+.DS_Store
+
+# --- Node ----------------------------------------------------
+# Installed fresh by the Node stage; never needed in PHP stage
+node_modules
+
+# --- Composer ------------------------------------------------
+# Installed fresh inside the image by `composer install`
+vendor
+
+# --- Vite build output ---------------------------------------
+# Built by the assets stage and copied in explicitly; the host
+# copy (if it exists) must not overwrite the in-image build
+public/build
+public/hot
+
+# --- Environment / secrets -----------------------------------
+# NEVER bake secrets into the image
+.env
+.env.*
+!.env.example
+
+# --- Laravel storage runtime files --------------------------
+# Logs, compiled views, file sessions, and temp conversions are
+# runtime artefacts — the image creates the empty directories;
+# actual content is generated at runtime
+storage/logs/*.log
+storage/framework/sessions/*
+storage/framework/views/*
+storage/framework/cache/data/*
+storage/app/temp_conversions/*
+
+# --- Laravel bootstrap cache ---------------------------------
+# Regenerated inside the container on first boot
+bootstrap/cache/*.php
+
+# --- Database ------------------------------------------------
+# SQLite dev database must not be baked into the image
+database/database.sqlite
+
+# --- Tests / dev tooling -------------------------------------
+tests
+phpunit.xml
+.phpunit.result.cache
+.phpunit.cache
+
+# --- Docker files themselves (not needed inside the image) ---
+Dockerfile
+.dockerignore
+docker/
+
+# --- Misc project files not needed at runtime ----------------
+README.md
+CHANGELOG.md
+*.md
+Homestead.yaml
+Homestead.json

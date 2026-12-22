@@ -17,8 +17,8 @@ class ExampleTest extends TestCase
         $response = $this->get('/');
 
         $response->assertOk()
-            ->assertSee('Convert Word to')
-            ->assertSee('PDF Online.')
+            ->assertSee('Document')
+            ->assertSee('Converter.')
             ->assertSee('Drop your Word file here')
             ->assertSee('Select DOCX file')
             ->assertSee('HOW IT WORKS')

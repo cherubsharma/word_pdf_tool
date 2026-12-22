@@ -1,0 +1,31 @@
+{
+  "project_type": "Laravel 12 / PHP 8.2 monolith (DocuLite) with Blade views and a vanilla JS IIFE at public/js/app.js; Spatie roles owner and user; Windows + XAMPP",
+  "language": "PHP 8.2 (backend), vanilla JavaScript (frontend), Blade",
+  "build_system": "Composer only; no JS build step for public/js/app.js (welcome.blade.php loads asset('js/app.js') unless a vite manifest exists, and resources/js/app.js does NOT contain the tab code). Do not edit composer/npm files.",
+  "test_framework": "PHPUnit 11 via php artisan test; sqlite :memory:; CSRF is skipped in tests; existing tests mock converter services with Mockery and $this->app->instance(...)",
+  "build_command": "none (PHP). Syntax check with: php -l <file>",
+  "test_command": "php artisan test   (baseline 324 passing; single file: php artisan test tests/Feature/GuestRestrictionsTest.php)",
+  "verification_instructions": "After each feature run the focused test file, then the full php artisan test. Report the full-suite pass count. Never touch .env or the dev MySQL DB.",
+  "snapshot_or_generated_files": null,
+  "environment_constraints": "Working tree is large and UNCOMMITTED: never revert/reformat unrelated changes and do NOT commit. LibreOffice is not on PATH on this machine, so real Word conversion cannot run. Python 3.15 has pdfplumber/fitz/pdfminer (usable for one-off manual comparison only; delete scratch files). storage/app/temp_conversions contains a pre-existing stray branding_test.txt; compare listings, never assert empty. .agents/tasks/guest-restrictions/temp_baseline.txt and app.js.before are setup artifacts; leave them.",
+  "contribution_requirements": "Forbidden to edit: DocumentConverterService.php, PdfToWordConverterService.php, ImageToPdfService.php, scripts/pdf_to_docx.py, QR generation algorithm/resolution in app.js, ConversionHistory model/schema/service logic, migrations, Analytics, dashboards, role policies, Spatie config, auth controllers/requests/middleware, SettingsService, bootstrap/app.php, config/, composer/npm files, .env, resources/views/auth/login.blade.php. No new dependencies. Do not weaken validation/MIME/size/CSRF.",
+  "key_patterns": "Controllers return validation errors as 422 {success:false,message,errors}; history via ConversionHistoryService::startForAuthUser (null for guests); guest = !Auth::check(); services live in app/Services; tests use RefreshDatabase + RolePermissionSeeder + User::factory()->assignRole() (see tests/Feature/QrTrackingTest.php); layouts/auth.blade.php already renders session('status'); AuthenticatedSessionController uses redirect()->intended().",
+  "relevant_files": [
+    "C:\\xampp\\htdocs\\word-pdf-tool\\.agents\\tasks\\guest-restrictions\\design.md",
+    "C:\\xampp\\htdocs\\word-pdf-tool\\app\\Http\\Controllers\\DocumentConversionController.php",
+    "C:\\xampp\\htdocs\\word-pdf-tool\\app\\Http\\Controllers\\PdfToWordController.php",
+    "C:\\xampp\\htdocs\\word-pdf-tool\\app\\Http\\Controllers\\ImageToPdfController.php",
+    "C:\\xampp\\htdocs\\word-pdf-tool\\app\\Services\\ImageToPdfService.php (read only: 1 page per image)",
+    "C:\\xampp\\htdocs\\word-pdf-tool\\app\\Services\\DocumentConverterService.php (read only: returns PDF bytes in memory)",
+    "C:\\xampp\\htdocs\\word-pdf-tool\\routes\\web.php",
+    "C:\\xampp\\htdocs\\word-pdf-tool\\resources\\views\\welcome.blade.php",
+    "C:\\xampp\\htdocs\\word-pdf-tool\\public\\js\\app.js",
+    "C:\\xampp\\htdocs\\word-pdf-tool\\public\\css\\app.css",
+    "C:\\xampp\\htdocs\\word-pdf-tool\\tests\\Feature\\QrTrackingTest.php (pattern)",
+    "C:\\xampp\\htdocs\\word-pdf-tool\\tests\\Feature\\DocumentConversionTest.php",
+    "C:\\xampp\\htdocs\\word-pdf-tool\\tests\\Feature\\ConversionHistoryTrackingTest.php",
+    "C:\\xampp\\htdocs\\word-pdf-tool\\tests\\Feature\\Owner\\ConversionSettingsEnforcementTest.php",
+    "C:\\xampp\\htdocs\\word-pdf-tool\\tests\\Feature\\HomepageAccountMenuTest.php"
+  ],
+  "directory_structure": "app/Http/Controllers (converter + QR controllers), app/Services (converters, history, settings), routes/web.php, resources/views/welcome.blade.php (homepage tools), resources/views/layouts/auth.blade.php + auth/login.blade.php, public/js/app.js + public/css/app.css (served directly), tests/Feature (+ Owner, Auth), tests/manual (not part of suite)."
+}

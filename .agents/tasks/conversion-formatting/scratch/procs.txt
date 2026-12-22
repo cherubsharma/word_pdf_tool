@@ -1,0 +1,33 @@
+﻿
+
+ProcessId       : 14456
+ParentProcessId : 13780
+Name            : php.exe
+CreationDate    : 11/17/2026 9:34:30 PM
+CommandLine     : "C:\xampp\php\php.exe" artisan serve
+
+ProcessId       : 17848
+ParentProcessId : 14456
+Name            : cmd.exe
+CreationDate    : 11/17/2026 9:34:48 PM
+CommandLine     : "C:\WINDOWS\system32\cmd.exe" /V:ON /E:ON /D /C (C:\xampp\php\php.exe -S 127.0.0.1:8000 C:\xampp\htdo
+                  cs\word-pdf-tool\vendor\laravel\framework\src\Illuminate\Foundation\Console/../resources/server.php) 
+                  1>"C:\Users\DELL\AppData\Local\Temp\sf_proc_00.out" 
+                  2>"C:\Users\DELL\AppData\Local\Temp\sf_proc_00.err"
+
+ProcessId       : 8072
+ParentProcessId : 17848
+Name            : php.exe
+CreationDate    : 11/17/2026 9:34:48 PM
+CommandLine     : C:\xampp\php\php.exe  -S 127.0.0.1:8000 C:\xampp\htdocs\word-pdf-tool\vendor\laravel\framework\src\Il
+                  luminate\Foundation\Console/../resources/server.php
+
+
+
+
+FullName                                                                     LastWriteTime        
+--------                                                                     -------------        
+C:\xampp\htdocs\word-pdf-tool\storage\app\temp_conversions\branding_test.txt 11/5/2026 10:44:31 PM
+
+
+DONE 2026-11-18T23:14:12.0567997+05:30

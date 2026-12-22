@@ -5,10 +5,13 @@ namespace Tests\Feature;
 use App\Services\DocumentConverterService;
 use Illuminate\Http\UploadedFile;
 use Mockery;
+use Tests\Concerns\BuildsPdfFixtures;
 use Tests\TestCase;
 
 class DocumentConversionTest extends TestCase
 {
+    use BuildsPdfFixtures;
+
     public function test_conversion_fails_when_no_file_uploaded(): void
     {
         $response = $this->postJson('/convert', []);
@@ -69,10 +72,11 @@ class DocumentConversionTest extends TestCase
 
     public function test_conversion_succeeds_and_returns_pdf_download(): void
     {
+        $pdf = $this->makePdf(1);
         $mockService = Mockery::mock(DocumentConverterService::class);
         $mockService->shouldReceive('isAvailable')->once()->andReturn(true);
         $mockService->shouldReceive('convertToPdf')->once()->andReturn([
-            'content' => '%PDF-1.4 mock pdf content',
+            'content' => $pdf,
             'original_name' => 'quarterly_report.docx',
             'pdf_name' => 'quarterly_report.pdf',
         ]);
@@ -88,7 +92,7 @@ class DocumentConversionTest extends TestCase
         $response->assertStatus(200);
         $response->assertHeader('Content-Type', 'application/pdf');
         $this->assertStringContainsString('quarterly_report.pdf', (string) $response->headers->get('Content-Disposition'));
-        $this->assertEquals('%PDF-1.4 mock pdf content', $response->getContent());
+        $this->assertEquals($pdf, $response->getContent());
     }
 
     public function test_conversion_accepts_doc_files(): void
@@ -96,7 +100,7 @@ class DocumentConversionTest extends TestCase
         $mockService = Mockery::mock(DocumentConverterService::class);
         $mockService->shouldReceive('isAvailable')->once()->andReturn(true);
         $mockService->shouldReceive('convertToPdf')->once()->andReturn([
-            'content' => '%PDF-1.4 mock binary doc conversion',
+            'content' => $this->makePdf(1),
             'original_name' => 'legacy_doc.doc',
             'pdf_name' => 'legacy_doc.pdf',
         ]);

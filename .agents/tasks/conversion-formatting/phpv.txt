@@ -1,0 +1,6 @@
+PHP Warning:  Module "gd" is already loaded in Unknown on line 0
+
+Warning: Module "gd" is already loaded in Unknown on line 0
+PHP 8.2.12 (cli) (built: Oct 24 2023 21:15:15) (ZTS Visual C++ 2019 x64)
+Copyright (c) The PHP Group
+Zend Engine v4.2.12, Copyright (c) Zend Technologies

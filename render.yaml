@@ -1,0 +1,130 @@
+# =============================================================
+# render.yaml — Render.com Infrastructure-as-Code
+#
+# This file defines the DocuLite web service on Render.
+# Deploy by connecting this repository to Render and selecting
+# "Use render.yaml" — or use it as a reference when configuring
+# the service manually through the Render dashboard.
+#
+# SECRETS (APP_KEY, DB credentials, etc.) must be set in the
+# Render dashboard under Environment → Secret Files or individual
+# environment variable entries. They are NOT stored here.
+# =============================================================
+
+services:
+  - type: web
+    name: doculite
+    runtime: docker          # tells Render to build from the Dockerfile
+    dockerfilePath: ./Dockerfile
+
+    # ── Render plan ──────────────────────────────────────────
+    # Standard plan minimum recommended: LibreOffice needs ~512 MB RAM.
+    # The free "starter" plan (256 MB) will likely OOM during conversion.
+    plan: starter             # change to "standard" for production
+
+    # ── Health check ─────────────────────────────────────────
+    # Laravel ships a built-in /up endpoint (bootstrap/app.php).
+    # Render hits this after deploy to confirm the container is healthy.
+    healthCheckPath: /up
+
+    # ── Environment variables ────────────────────────────────
+    # Only non-secret, non-environment-specific values are listed here.
+    # All secrets (APP_KEY, DB passwords, etc.) must be added in the
+    # Render dashboard — never committed to source control.
+    envVars:
+      - key: APP_ENV
+        value: production
+
+      - key: APP_DEBUG
+        value: false
+
+      # APP_URL will be set automatically by Render to your service URL.
+      # Override here if you are using a custom domain.
+      # - key: APP_URL
+      #   value: https://your-custom-domain.com
+
+      # Tell the service where LibreOffice is installed in the container.
+      # The Dockerfile installs it via apt; this is the standard Debian path.
+      - key: LIBREOFFICE_BINARY
+        value: /usr/bin/soffice
+
+      # Use file-based session and cache drivers.
+      # These write to storage/framework/{sessions,cache} which is on the
+      # container's writable filesystem. For multi-instance deployments,
+      # switch to Redis (SESSION_DRIVER=redis, CACHE_STORE=redis) and add
+      # a Redis service to this file.
+      - key: SESSION_DRIVER
+        value: file
+
+      - key: CACHE_STORE
+        value: file
+
+      # Queue is not used by the conversion (it runs synchronously).
+      # Keep it simple with the sync driver unless you later add jobs.
+      - key: QUEUE_CONNECTION
+        value: sync
+
+      - key: LOG_CHANNEL
+        value: stderr          # Render streams container logs from stderr/stdout
+
+      - key: LOG_LEVEL
+        value: warning         # reduce log noise in production
+
+      # ── Secrets — set these in the Render dashboard, NOT here ──
+      #
+      # APP_KEY            — generate with: php artisan key:generate --show
+      # DB_CONNECTION      — sqlite (default) or pgsql / mysql
+      # DB_HOST            — if using an external database
+      # DB_PORT            — if using an external database
+      # DB_DATABASE        — database name or path
+      # DB_USERNAME        — database user
+      # DB_PASSWORD        — database password
+
+    # ── Persistent disk ─────────────────────────────────────
+    # Render's filesystem is ephemeral — it resets on each deploy.
+    # If you use SQLite as the database, mount a persistent disk so
+    # the database file survives redeploys.
+    #
+    # Uncomment and configure if using SQLite:
+    #
+    # disk:
+    #   name: doculite-data
+    #   mountPath: /var/www/html/database
+    #   sizeGB: 1
+    #
+    # If using an external PostgreSQL database (recommended for
+    # production), add a database service below and remove the disk.
+
+# ── Optional: managed PostgreSQL database ────────────────────
+# Uncomment to provision a Render-managed Postgres database.
+# The connection details are injected automatically via fromDatabase.
+#
+# databases:
+#   - name: doculite-db
+#     databaseName: doculite
+#     user: doculite
+#     plan: starter
+#
+# Then update the web service envVars:
+#   - key: DB_CONNECTION
+#     value: pgsql
+#   - key: DB_HOST
+#     fromDatabase:
+#       name: doculite-db
+#       property: host
+#   - key: DB_PORT
+#     fromDatabase:
+#       name: doculite-db
+#       property: port
+#   - key: DB_DATABASE
+#     fromDatabase:
+#       name: doculite-db
+#       property: database
+#   - key: DB_USERNAME
+#     fromDatabase:
+#       name: doculite-db
+#       property: user
+#   - key: DB_PASSWORD
+#     fromDatabase:
+#       name: doculite-db
+#       property: password

@@ -1,0 +1,34 @@
+{
+  "id": "FEAT-001",
+  "type": "feat",
+  "description": "Server-side guest page limit (max 10 pages per request) for Word to PDF, PDF to Word and Image to PDF using a new pure-PHP PdfPageCounter and GuestPageLimitService, wired into the three controllers without touching any converter service. Authenticated users (user and owner) skip the check entirely. Independent of FEAT-002 in code; FEAT-001 creates tests/Feature/GuestRestrictionsTest.php which FEAT-002 appends to. See C:\\xampp\\htdocs\\word-pdf-tool\\.agents\\tasks\\guest-restrictions\\design.md sections 2, 3 and 6.",
+  "status": "completed",
+  "steps": [
+    "Create C:\\xampp\\htdocs\\word-pdf-tool\\app\\Services\\PdfPageCounter.php per design 2(a): count(string $bytes): ?int, tokenizer-based object scan, last-definition-wins, FlateDecode ObjStm support, trailer/XRef-stream Root lookup, /Encrypt => null, page-tree walk counting leaves with cycle/depth/node guards, max(leaves, root /Count), null for 0 pages or anything unparsable; wrap in try/catch Throwable and return null. No regex on '/Type /Page'.",
+    "Create C:\\xampp\\htdocs\\word-pdf-tool\\app\\Services\\GuestPageLimitService.php: const MAX_GUEST_PAGES = 10, MESSAGE exactly 'Your document contains more than 10 pages. Please log in to convert larger documents.', UNVERIFIED_MESSAGE, isGuest() (!Auth::check()), pdfPages(), checkPdfBytes(), checkPdfUpload(UploadedFile) (reads getRealPath bytes; failures => unverified), checkImageCount(int). Rejections are JSON 422 {success:false,message,errors:{field:[message]},login_required:true,login_url:route('login')}; no paths or exception text.",
+    "Edit C:\\xampp\\htdocs\\word-pdf-tool\\app\\Http\\Controllers\\DocumentConversionController.php: inject GuestPageLimitService in the constructor; inside the existing try after convertToPdf and before markCompleted, for guests run checkPdfBytes($conversion['content']); on a rejection unset($conversion) and return it. Do not change validation, 503 or 500 branches.",
+    "Edit C:\\xampp\\htdocs\\word-pdf-tool\\app\\Http\\Controllers\\PdfToWordController.php: inject the service; after the extension belt-and-braces check and before the availability check/startForAuthUser, for guests return checkPdfUpload($uploadedFile) when non-null.",
+    "Edit C:\\xampp\\htdocs\\word-pdf-tool\\app\\Http\\Controllers\\ImageToPdfController.php: inject the service; after the GD validation loop and before startForAuthUser, for guests return checkImageCount(count($files)) when non-null. The input key stays 'images'.",
+    "Create C:\\xampp\\htdocs\\word-pdf-tool\\tests\\Concerns\\BuildsPdfFixtures.php (trait): helpers to build N-page PDFs (classic xref; ObjStm + XRef-stream variant using gzcompress; incremental update; nested Pages; liar /Count; /Encrypt trailer).",
+    "Update existing guest tests minimally (design section 1): DocumentConversionTest success tests and ConversionHistoryTrackingTest::test_guest_word_to_pdf_success_creates_no_row return a valid 1-page fixture PDF from the mock; ConversionSettingsEnforcementTest requests that expect 200 become authenticated (actingAs(User::factory()->create())) or use real fixtures. Run the full suite to find any other broken guest test and fix the same way.",
+    "Create C:\\xampp\\htdocs\\word-pdf-tool\\tests\\Feature\\GuestRestrictionsTest.php with the counter, guest Word/PDF/Image, fake client page-count fields, rejection (no history row, no temp dir change, exact message, login_required, no internal paths), three consecutive guest requests, invalid-upload regression, authenticated user and owner unrestricted (and history rows still created), CSRF structural check, as listed in design section 6 (QR/markup tests belong to FEAT-002).",
+    "Manual one-off (do not commit): generate PDFs with PyMuPDF (plain, garbage=4+deflate, incremental after page delete, encrypted) and compare PdfPageCounter output with fitz page_count via a scratch php/python script; also count the real ImageToPdfService output. Delete scratch files afterwards and record the outcome in findings."
+  ],
+  "acceptance_criteria": [
+    "php artisan test tests/Feature/GuestRestrictionsTest.php passes",
+    "A guest Word/PDF upload resulting in 10 pages returns 200; 11 pages returns 422 with the exact message, login_required true and login_url equal to route('login')",
+    "A guest image request with 10 images returns 200 and 11 returns 422; a client-submitted page count field never changes the outcome",
+    "Corrupt, encrypted and garbage PDFs for guests return a safe 422 (never 500) and the converter is not invoked for PDF to Word",
+    "Authenticated user and owner 11-page Word PDF, 11-page PDF and 12-image requests succeed and still create history rows",
+    "No guest history rows are created and storage/app/temp_conversions listing is unchanged after rejections",
+    "git diff shows no change to DocumentConverterService.php, PdfToWordConverterService.php, ImageToPdfService.php, scripts/pdf_to_docx.py, bootstrap/app.php, config/, composer files",
+    "Full php artisan test passes (baseline 324 plus new tests, no regressions)"
+  ],
+  "verification": [
+    "php artisan test tests/Feature/GuestRestrictionsTest.php",
+    "php artisan test tests/Feature/DocumentConversionTest.php tests/Feature/ConversionHistoryTrackingTest.php tests/Feature/Owner/ConversionSettingsEnforcementTest.php",
+    "php artisan test"
+  ],
+  "blocked_reason": null,
+  "findings": "Implemented per design. Full suite: 356 passed (324 baseline + 32 new in GuestRestrictionsTest), 1 pre-existing PHPUnit deprecation. Run tests with 'php vendor/phpunit/phpunit/phpunit <file>' if 'php artisan test' output is swallowed by the terminal. For FEAT-002: append tests to tests/Feature/GuestRestrictionsTest.php (uses RefreshDatabase, RolePermissionSeeder in setUp, BuildsPdfFixtures trait, helper userWithRole(role), static roles() data provider using #[DataProvider]). Existing tests changed: DocumentConversionTest and ConversionHistoryTrackingTest::test_guest_word_to_pdf_success_creates_no_row now return makePdf(1); ConversionSettingsEnforcementTest setUp now does actingAs(User::factory()->create()). Service API: GuestPageLimitService rejection JSON {success,message,errors:{field:[msg]},login_required:true,login_url}; field is 'file' for Word/PDF, 'images' for images. JS should key off login_required. Word flow converts first then counts the output PDF (guest only). MANUAL STEP NOT DONE: the PyMuPDF comparison could not run because the shell tool stopped returning output/executing commands after the full suite; the counter is covered by hand-built fixtures (classic, ObjStm+XRef stream, incremental, nested, liar /Count, encrypted, garbage) and the real ImageToPdfService output (3 images => 3). A stray scratch file storage/logs/_t.txt (phpunit output, gitignored dir) and possibly a TEMP\\pc_scratch folder may remain; delete them. Nothing committed."
+}

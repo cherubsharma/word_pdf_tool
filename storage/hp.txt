@@ -1,0 +1,22 @@
+PHP Warning:  Module "gd" is already loaded in Unknown on line 0
+
+Warning: Module "gd" is already loaded in Unknown on line 0
+
+Warning: Module "gd" is already loaded in Unknown on line 0
+PHP Warning:  Module "gd" is already loaded in Unknown on line 0
+
+   WARN  Metadata found in doc-comment for method Tests\Feature\Owner\UserManagementValidationTest::test_any_case_email_is_accepted_and_stored_canonical(). Metadata in doc-comments is deprecated and will no longer be supported in PHPUnit 12. Update your test code to use attributes instead.
+
+   PASS  Tests\Feature\HomepageAccountMenuTest
+  ✓ guest sees my account linking to login only                  0.51s  
+  ✓ normal user sees name and my dashboard                       0.11s  
+  ✓ owner sees name and owner dashboard                          0.07s  
+  ✓ name is escaped and long name has title and ellipsis markup  0.06s  
+  ✓ navigation and converter tabs preserved for guest and auth   0.05s  
+  ✓ sweetalert loaded once and logout script only for authentic… 0.06s  
+  ✓ dropdown accessibility markup                                0.05s  
+  ✓ logout end to end returns to guest homepage                  0.05s  
+
+  Tests:    8 passed (66 assertions)
+  Duration: 1.24s
+
